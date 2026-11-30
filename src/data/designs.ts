@@ -57,7 +57,7 @@ export type DesignPlateGroup = {
   label: string;
   shots: string[];
   /** how dense the grid runs: 2 / 3 for posters, 4 / 6 for small assets */
-  cols?: 2 | 3 | 4 | 6;
+  cols?: 1 | 2 | 3 | 4 | 6;
   /** a link out to the full set, shown at the end of the group heading */
   more?: { href: string; label: string };
 };
