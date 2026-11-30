@@ -213,7 +213,7 @@ export const designs: Record<string, DesignData> = {
     ],
     boards: [`${MEDIA}/design/quzhu/board-01.webp`],
     plates: [
-      { label: "赛季战令宣传封面", shots: hd("pass", 4) },
+      { label: "赛季战令宣传封面", shots: hd("pass", 5) },
       { label: "社区更新公告", shots: hd("notice", 4) },
       { label: "KV · 主视觉", shots: hd("kv", [7, 2]) },
       { label: "角色展示海报系列", shots: hd("char", 6) },
