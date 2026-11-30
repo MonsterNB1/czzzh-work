@@ -463,3 +463,127 @@ body {
   66% { background-position: 24px -30px; }
   100% { background-position: -12px 26px; }
 }
+
+/* ===== canvas notice — 只支持「电脑横屏 / 手机竖屏」 ===== */
+@font-face {
+  font-family: "ComicCAT";
+  src: url("/fonts/comic-cat.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZCOOLKuaiLe";
+  src: url("/fonts/zcool-kuaile.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* 全屏遮罩：居中弹窗 */
+.canvas-note__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(22 20 18 / 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: canvas-note-fade 0.25s ease-out both;
+}
+
+/* 弹窗本体：纸片 + 硬投影 */
+.canvas-note {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 22px 46px 20px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-1deg);
+  animation: canvas-note-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+/* 只动形变、不动透明度：动画失效时弹窗也照样可见 */
+@keyframes canvas-note-in {
+  from {
+    transform: rotate(-1deg) translateY(10px) scale(0.96);
+  }
+  to {
+    transform: rotate(-1deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes canvas-note-fade {
+  from { background: rgb(22 20 18 / 0); }
+  to { background: rgb(22 20 18 / 0.42); }
+}
+
+.canvas-note__en,
+.canvas-note__cn {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.canvas-note__en {
+  font-family: "ComicCAT", "MixedHand", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.canvas-note__cn {
+  margin-top: 10px;
+  font-family: "ZCOOLKuaiLe", "SmileySans", "PingFang SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.canvas-note__act {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: "ZCOOLKuaiLe", "SmileySans", "PingFang SC", sans-serif;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.canvas-note__act:hover {
+  color: var(--marker-red);
+}
+
+.canvas-note__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: "ComicCAT", system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.canvas-note__close:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .canvas-note {
+    padding: 18px 38px 16px 18px;
+  }
+  .canvas-note__cn {
+    font-size: 14px;
+  }
+}

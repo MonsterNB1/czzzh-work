@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import PaperClicks from "@/components/PaperClicks";
 import PaperTurn from "@/components/PaperTurn";
+import CanvasNotice from "@/components/CanvasNotice";
 
 // Latin / geometric sans — Poppins
 const poppins = Poppins({
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PaperClicks />
         <PaperTurn />
         <main className="flex-1">{children}</main>
+        <CanvasNotice />
       </body>
     </html>
   );
