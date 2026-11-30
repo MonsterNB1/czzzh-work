@@ -54,7 +54,7 @@ export default function Navbar() {
             czzzh
           </Link>
           <div className="flex items-center gap-3 md:gap-6">
-            <ul className="flex gap-3.5 text-[13px] note text-ink-blue md:gap-6 md:text-lg">
+            <ul className="flex gap-3.5 text-[13px] note font-bold text-ink-blue md:gap-6 md:text-lg">
               <li>
                 <Link href="/works" className="nav-wiggle hover:opacity-60">Work</Link>
               </li>
