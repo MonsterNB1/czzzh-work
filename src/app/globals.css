@@ -259,18 +259,19 @@ body {
   animation: arrowin 0.5s ease 1.5s forwards;
 }
 
-/* lights out when leaving the notebook */
-@keyframes lightsout {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* 换页：一张纸从桌面上抬起，露出下面的新页面 */
+@keyframes paperlift {
+  from { transform: translateY(0) rotate(0.001deg); }
+  to { transform: translateY(-103%) rotate(-0.6deg); }
 }
-@keyframes lightsout-back {
-  from { opacity: 1; }
-  to { opacity: 0; }
+.paper-lift {
+  background: #f5f1e6;
+  border-bottom: 1px solid #e3ddcc;
+  box-shadow: 0 22px 44px -24px rgba(60, 45, 25, 0.4);
+  animation: paperlift 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.lights-out {
-  /* goes dark, then always fades away on its own — never a permanent black screen */
-  animation: lightsout 0.5s ease forwards, lightsout-back 0.35s ease 0.9s forwards;
+@media (prefers-reduced-motion: reduce) {
+  .paper-lift { animation-duration: 0.01s; }
 }
 
 /* ===== work detail: the retro TV powers on ===== */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import PaperClicks from "@/components/PaperClicks";
+import PaperTurn from "@/components/PaperTurn";
 
 export const metadata: Metadata = {
   title: {
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-[#f5f1e6] text-[#2b2b2b]">
         <Navbar />
         <PaperClicks />
+        <PaperTurn />
         <main className="flex-1">{children}</main>
       </body>
     </html>

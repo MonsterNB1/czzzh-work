@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { aigcOrder, animationOrder, videoOrder, works } from "@/data/works";
 import { designOrder, designs } from "@/data/designs";
@@ -465,37 +465,11 @@ export default function WorksPage() {
     if (idx >= 0) setActive(idx);
   }, []);
 
-  // leaving the notebook: the room goes dark, then the TV lights up
-  const [leaving, setLeaving] = useState(false);
-
-  const navTimer = useRef<number | null>(null);
-
-
-  // the dark overlay must never survive a navigation: drop it after the push
-  // and also whenever the browser restores this page (back / forward / bfcache)
-  useEffect(() => {
-    const cancel = () => {
-      if (navTimer.current) {
-        window.clearTimeout(navTimer.current);
-        navTimer.current = null;
-      }
-      setLeaving(false);
-    };
-    window.addEventListener("popstate", cancel);
-    window.addEventListener("pageshow", cancel);
-    return () => {
-      window.removeEventListener("popstate", cancel);
-      window.removeEventListener("pageshow", cancel);
-    };
-  }, []);
-
   const open = (e: React.MouseEvent, it: Item) => {
     const href = it.href ?? (it.slug ? `/works/${it.slug}` : undefined);
     if (!href) return;
     e.preventDefault();
-    setLeaving(true);
-    navTimer.current = window.setTimeout(() => router.push(href), 520);
-    window.setTimeout(() => setLeaving(false), 1500);
+    router.push(href);
   };
 
   return (
@@ -638,8 +612,7 @@ export default function WorksPage() {
       </Link>
       </div>
 
-      {/* ===== lights out: one shared overlay for both layouts ===== */}
-      {leaving && <div className="lights-out fixed inset-0 z-[90] pointer-events-none bg-[#0a0a09]" />}
+      {/* ===== 纸页抬起转场由 layout 里的 PaperTurn 统一处理 ===== */}
     </>
   );
 }
