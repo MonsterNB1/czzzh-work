@@ -9,13 +9,14 @@ export default function CRTTransition() {
 
   useEffect(() => {
     // Start: thin bright line appears
-    setPhase("line");
+    const t0 = setTimeout(() => setPhase("line"), 0);
     // Expand to full bright screen
     const t1 = setTimeout(() => setPhase("expand"), 150);
     // Fade out to reveal new page
     const t2 = setTimeout(() => setPhase("fade"), 500);
     const t3 = setTimeout(() => setPhase("hidden"), 900);
     return () => {
+      clearTimeout(t0);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);

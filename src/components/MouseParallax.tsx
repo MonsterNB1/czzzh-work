@@ -83,7 +83,7 @@ export default function MouseParallax() {
         <div className="group cursor-pointer rotate-[-6deg] rounded-xl border-2 border-lime-400/70 bg-lime-950/70 px-6 py-4 text-center shadow-[0_0_30px_rgba(163,230,53,0.2)] transition-all duration-300 hover:rotate-0 hover:scale-105 hover:shadow-[0_0_50px_rgba(163,230,53,0.4)]">
           <div className="text-base font-bold tracking-wider text-lime-300">OPEN TO</div>
           <div className="text-base font-bold tracking-wider text-lime-300">WORK</div>
-          <div className="mt-1 text-xs text-lime-500/80">let's talk →</div>
+          <div className="mt-1 text-xs text-lime-500/80">let&apos;s talk →</div>
         </div>
       </div>
     </>

@@ -137,6 +137,7 @@ export default function WorkRoom({ work }: { work: Work }) {
         className="fixed z-40 group top-[66px] left-4 md:absolute md:top-[15%] md:left-[3.2%]"
         style={{}}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/scrapbook/arrow-red.webp"
           alt="back"
@@ -150,7 +151,6 @@ export default function WorkRoom({ work }: { work: Work }) {
           <div className="tv-shell relative">
           <picture className="block w-full">
             <source media="(min-width: 768px)" srcSet="/assets/scrapbook/tv-red.webp" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/scrapbook/tv-red-780.webp"
               alt=""

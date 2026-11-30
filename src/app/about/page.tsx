@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type Job = {
   when: string;
   firm: string;
@@ -265,12 +267,12 @@ export default function AboutPage() {
               </div>
 
               <div className="border-t border-dashed border-[#d8d0bb] pt-4">
-                <a
+                <Link
                   href="/works"
                   className="hand inline-flex items-center gap-1 text-[14px] text-ink-blue transition-colors hover:text-marker"
                 >
                   看作品 →
-                </a>
+                </Link>
               </div>
             </aside>
           </div>

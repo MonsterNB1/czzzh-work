@@ -73,6 +73,8 @@ export default function DesignRoom({ work }: { work: DesignData }) {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
+    // step closes over the current focus; the effect re-runs whenever focus changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
 
   const focused = focus ? groups[focus[0]]?.shots[focus[1]] : undefined;

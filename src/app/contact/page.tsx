@@ -45,6 +45,7 @@ export default function ContactPage() {
             const card = (
               <>
                 <div className="mx-auto w-full max-w-[150px] bg-white border border-[#e6e0cf] rounded-sm p-2 shadow-[0_8px_22px_-10px_rgba(60,45,25,0.45)] sm:max-w-none sm:p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={s.qr}
                     alt={`${s.name} 二维码`}

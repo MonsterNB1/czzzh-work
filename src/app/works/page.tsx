@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { aigcOrder, animationOrder, videoOrder, works } from "@/data/works";
 import { designOrder, designs } from "@/data/designs";
@@ -201,7 +201,6 @@ function AnimationIndex({
                     ) : (
                       <source media="(min-width: 768px)" srcSet={it.cover} />
                     )}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/assets/blank.svg"
                       alt={it.title}
@@ -361,7 +360,6 @@ function ProjectIndex({
                             ) : (
                               <source media="(min-width: 768px)" srcSet={it.cover} />
                             )}
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src="/assets/blank.svg"
                               alt={it.title}
@@ -451,20 +449,18 @@ function ProjectIndex({
 const TABS_DROP = 30; // idle cards dip down; the active one is pulled back up
 
 export default function WorksPage() {
-  const [active, setActive] = useState(0);
+  // the home page's four disciplines open the matching tab via ?tab=video etc.
+  // read the query once on mount so the initial tab matches the link that opened it
+  const [active, setActive] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    const idx = sections.findIndex((s) => s.key === tab);
+    return idx >= 0 ? idx : 0;
+  });
   const current = sections[active];
   const router = useRouter();
 
-  // the home page's four disciplines open the matching tab via ?tab=video etc.
-  // the index is static, so read the query on mount; a layout effect keeps it
-  // ahead of the first paint so the viewer never sees the default tab flash
-  useLayoutEffect(() => {
-    const tab = new URLSearchParams(window.location.search).get("tab");
-    if (!tab) return;
-    const idx = sections.findIndex((s) => s.key === tab);
-    if (idx >= 0) setActive(idx);
-  }, []);
-
+  // 换页的纸页抬起由全局 PaperTurn 接管，这里只负责跳转
   const open = (e: React.MouseEvent, it: Item) => {
     const href = it.href ?? (it.slug ? `/works/${it.slug}` : undefined);
     if (!href) return;
@@ -529,7 +525,6 @@ export default function WorksPage() {
         <div className="book-rotate">
           <picture className="block w-full">
             <source media="(min-width: 768px)" srcSet="/assets/scrapbook/notebook-open.webp" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/blank.svg"
               alt=""
@@ -604,6 +599,7 @@ export default function WorksPage() {
         className="absolute z-30 hidden md:block group arrow-in"
         style={{ left: "5%", bottom: "6%" }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/scrapbook/arrow-red.webp"
           alt="back"

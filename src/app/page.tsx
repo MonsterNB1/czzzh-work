@@ -168,7 +168,6 @@ export default function Home() {
             the media query keeps the artwork off small screens */}
         <picture className="block w-full">
           <source media="(min-width: 768px)" srcSet="/assets/scrapbook/notebook-open.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/blank.svg"
             alt=""
@@ -297,6 +296,7 @@ export default function Home() {
                 className="block h-full w-full object-cover"
               />
             </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/scrapbook/polaroid.webp"
               alt=""
@@ -322,6 +322,7 @@ export default function Home() {
                 className="block h-full w-full object-cover"
               />
             </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/scrapbook/polaroid.webp"
               alt=""
@@ -380,7 +381,6 @@ export default function Home() {
 
             <picture className="relative z-10 block w-full">
               <source media="(min-width: 768px)" srcSet="/assets/scrapbook/retro-tv.webp" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/blank.svg"
                 alt=""
@@ -412,6 +412,7 @@ export default function Home() {
           className="absolute hidden md:block group"
           style={{ right: "9%", bottom: "5%" }}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/scrapbook/arrow-red.webp"
             alt="see work"

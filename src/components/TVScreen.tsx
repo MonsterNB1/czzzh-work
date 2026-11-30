@@ -31,16 +31,16 @@ export default function TVScreen({ mobile = false }: { mobile?: boolean }) {
   // single source of truth: nothing plays or schedules work unless this is true
   const running = useRef(false);
 
-  const clearTimers = () => {
+  const clearTimers = useCallback(() => {
     if (clipTimer.current) clearTimeout(clipTimer.current);
     if (snowTimer.current) clearTimeout(snowTimer.current);
-  };
+  }, []);
 
-  const stopAll = () => {
+  const stopAll = useCallback(() => {
     running.current = false;
     clearTimers();
     videoRef.current?.pause();
-  };
+  }, [clearTimers]);
 
   // only the TV visible at the current breakpoint should load a video
   useEffect(() => {
@@ -61,9 +61,9 @@ export default function TVScreen({ mobile = false }: { mobile?: boolean }) {
     apply();
     document.addEventListener("visibilitychange", apply);
     return () => document.removeEventListener("visibilitychange", apply);
-  }, []);
+  }, [stopAll]);
 
-  const startClip = useCallback((nextSrc: string) => {
+  const startClip = useCallback(() => {
     const v = videoRef.current;
     if (!v || !running.current) return;
     setPhase("loading");
@@ -105,9 +105,9 @@ export default function TVScreen({ mobile = false }: { mobile?: boolean }) {
       return;
     }
     running.current = true;
-    startClip(src);
+    startClip();
     return clearTimers;
-  }, [active, docVisible, src, startClip]);
+  }, [active, docVisible, src, startClip, stopAll, clearTimers]);
 
   if (!active) return <div className="absolute inset-0" />;
 

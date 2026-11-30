@@ -1,32 +1,5 @@
 @import "tailwindcss";
 
-/* English / Latin handwritten — Mengqi CP */
-@font-face {
-  font-family: "MixedHand";
-  src: url("/fonts/mengqi-cp.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-  unicode-range: U+0000-024F, U+2000-206F, U+2100-214F, U+2460-24FF, U+FF00-FFEF;
-}
-/* English display face for the work index — Punk Typewriter */
-@font-face {
-  font-family: "PunkTypewriter";
-  src: url("/fonts/punk-typewriter.woff2") format("woff2");
-  font-weight: 400 900;
-  font-display: swap;
-  /* the face runs small next to Mengqi, so scale its glyphs up without touching layout */
-  size-adjust: 112%;
-  unicode-range: U+0000-00FF, U+2000-206F, U+2100-214F, U+2460-24FF;
-}
-/* Chinese — Smiley Sans (得意黑) */
-@font-face {
-  font-family: "SmileySans";
-  src: url("/fonts/smileysans.woff2") format("woff2");
-  font-weight: 400 900;
-  font-style: oblique;
-  font-display: swap;
-}
-
 :root {
   --paper: #f5f1e6;
   --paper-deep: #ede7d6;
@@ -37,6 +10,9 @@
   --ink: #2b2b2b;
   --ink-soft: #6b6557;
   --leather: #161412;
+  /* Latin: Poppins · Chinese: Noto Sans SC (Source Han Sans) */
+  --font-sans: var(--font-poppins), var(--font-noto-sc), ui-sans-serif,
+    system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 @theme inline {
@@ -46,7 +22,7 @@
   --color-ink-soft: var(--ink-soft);
   --color-ink-blue: var(--ink-blue);
   --color-marker: var(--marker-red);
-  --font-body: "SmileySans", ui-sans-serif, system-ui, -apple-system, "PingFang SC", sans-serif;
+  --font-body: var(--font-sans);
 }
 
 html {
@@ -80,32 +56,29 @@ body {
   );
 }
 
-/* handwritten helpers */
+/* text helpers — all share the Poppins + Noto Sans SC stack */
 .hand {
-  font-family: "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
+  font-family: var(--font-sans);
 }
 .note {
-  font-family: "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
+  font-family: var(--font-sans);
 }
 
-/* the work index sets its Latin in the typewriter face; Chinese stays handwritten */
+/* work index labels: keep a touch more weight and air for legibility at small sizes */
 .page-type .hand,
 .page-type .note {
-  font-family: "PunkTypewriter", "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
-  /* the typewriter face has a small x-height, so it needs a little more weight
-     and air to stay legible down at 11px */
+  font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: 0.02em;
 }
-/* pure-Latin lines: the typewriter face plus the loose spacing a typewriter gives them */
+/* pure-Latin lines: loose spacing kept from the old typewriter treatment */
 .type {
-  font-family: "PunkTypewriter", "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
+  font-family: var(--font-sans);
   letter-spacing: 0.06em;
 }
-/* category tabs read as Chinese labels even when the word is capitalised Latin */
 /* a Latin word that should read on the Chinese face (AIGC) */
 .zh {
-  font-family: "SmileySans", "PingFang SC", system-ui, sans-serif;
+  font-family: var(--font-sans);
   letter-spacing: normal;
 }
 
