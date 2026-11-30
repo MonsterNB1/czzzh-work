@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import VinylPlayer from "./VinylPlayer";
 
 export default function Navbar() {
   // once the page is scrolled, the paper fades in behind the nav so nothing runs through the links
   const [solid, setSolid] = useState(false);
+  // the wordmark and the links write themselves in the notebook's hand on the
+  // home spread; on the content pages they follow the clean Poppins stack
+  const onHome = usePathname() === "/";
 
   useEffect(() => {
     let raf = 0;
@@ -46,7 +50,7 @@ export default function Navbar() {
         }}
       />
       <header className="fixed top-0 z-50 w-full">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 pt-4 md:px-6 md:pt-5">
+        <nav className={`mx-auto flex max-w-6xl items-center justify-between px-4 pt-4 md:px-6 md:pt-5${onHome ? " voices" : ""}`}>
           <Link
             href="/"
             className="hand text-[27px] font-bold text-ink-blue leading-none md:text-5xl"

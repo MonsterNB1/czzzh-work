@@ -85,18 +85,42 @@ body {
 }
 
 /* ===== text helpers =====
-   the notebook keeps its handwritten / typewriter voices; the clean
-   Poppins + Noto Sans SC stack stays as the plain-text default */
+   the clean Poppins + Source Han Sans stack is the house voice everywhere;
+   the notebook's handwritten faces are re-engaged only inside .voices, the
+   wrapper the home spread wears because there the paper look is the point */
 .hand {
-  font-family: "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
+  font-family: var(--font-sans);
 }
 .note {
-  font-family: "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
+  font-family: var(--font-sans);
 }
 
-/* work index labels: Latin in the typewriter face, Chinese stays handwritten */
+/* work index labels: keep a touch more weight and air for legibility at small sizes */
 .page-type .hand,
 .page-type .note {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+/* pure-Latin lines: loose spacing kept from the old typewriter treatment */
+.type {
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+}
+/* a Latin word that should read on the Chinese face (AIGC) */
+.zh {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+/* ===== the notebook voices, home spread only ===== */
+.voices .hand,
+.voices .note {
+  font-family: "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
+}
+/* work index labels inside the spread: Latin in the typewriter face, Chinese stays handwritten */
+.voices .page-type .hand,
+.voices .page-type .note {
   font-family: "PunkTypewriter", "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
   /* the typewriter face has a small x-height, so it needs a little more weight
      and air to stay legible down at 11px */
@@ -104,12 +128,12 @@ body {
   letter-spacing: 0.02em;
 }
 /* pure-Latin lines: the typewriter face plus the loose spacing a typewriter gives them */
-.type {
+.voices .type {
   font-family: "PunkTypewriter", "MixedHand", "SmileySans", "PingFang SC", system-ui, cursive;
   letter-spacing: 0.06em;
 }
 /* a Latin word that should read on the Chinese face (AIGC) */
-.zh {
+.voices .zh {
   font-family: "SmileySans", "PingFang SC", system-ui, sans-serif;
   letter-spacing: normal;
 }

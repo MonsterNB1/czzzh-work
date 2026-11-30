@@ -30,7 +30,25 @@ const worksHref = (tab: string) => `/works?tab=${tab}`;
 
 export default function Home() {
   return (
-    <div className="grid-bg relative min-h-screen w-full overflow-hidden md:flex md:items-start md:justify-center md:px-4 md:pt-24 md:pb-8">
+    <>
+      {/* the notebook faces carry most of this spread — warm them up, but only
+          on this page: the content pages speak Poppins + Source Han Sans and
+          never need these two files, so they are not preloaded site-wide */}
+      <link
+        rel="preload"
+        href="/fonts/smileysans.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/mengqi-cp.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <div className="voices grid-bg relative min-h-screen w-full overflow-hidden md:flex md:items-start md:justify-center md:px-4 md:pt-24 md:pb-8">
       {/* =================== phone / narrow screens =================== */}
       {/* the two-page spread cannot be read on a 390px viewport, so phones get
           a single sheet with the same handwriting and the same tape-and-paper feel */}
@@ -429,6 +447,7 @@ export default function Home() {
       <div className="hidden md:block absolute bottom-4 right-6 note text-sm text-ink-soft">
         Hangzhou — China
       </div>
-    </div>
+      </div>
+    </>
   );
 }
