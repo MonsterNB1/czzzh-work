@@ -199,19 +199,22 @@ export default function DesignRoom({ work }: { work: DesignData }) {
 
           {/* ===== 项目 / 主题 / 定位 / 思路, hung on a cross ===== */}
           {work.brief?.length ? (
-            <div className="relative mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-9 md:gap-y-7">
+            <div className="relative mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
               <span className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-[#ded8c6]" />
               <span className="hidden md:block absolute top-1/2 left-0 right-0 h-px bg-[#ded8c6]" />
-              {work.brief.map((item) => (
-                <div key={item.label} className="relative">
-                  <div className="hand text-[16px] md:text-[18px] text-marker leading-none mb-2.5">
+              {work.brief.map((item, i) => (
+                <div
+                  key={item.label}
+                  className={`relative ${i >= 2 ? "md:pt-7" : ""}`}
+                >
+                  <div className="hand text-[17px] md:text-[21px] text-marker leading-none mb-3">
                     {item.label}
                   </div>
                   <ul className="space-y-1">
                     {item.lines.map((line) => (
                       <li
                         key={line}
-                        className="note text-[12px] md:text-[13px] leading-[1.75] text-[#4a4a44]"
+                        className="note text-[13px] md:text-[14px] leading-[1.75] text-[#4a4a44]"
                       >
                         {line}
                       </li>
