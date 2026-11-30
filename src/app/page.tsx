@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import TVScreen from "@/components/TVScreen";
+import Magnet from "@/components/effects/Magnet";
 
 // every size below is expressed as a fraction of the book width (--wb),
 // so the whole spread scales as one piece on any window.
@@ -57,14 +58,21 @@ export default function Home() {
           <span className="tape -top-2 left-10 -rotate-2" style={{ width: 58, height: 14 }} />
 
           <p className="hand type font-bold text-ink-blue leading-[0.9] text-[64px]">
-            Hi<span className="text-[22px] align-super">～</span>
+            <span className="ink-char" style={{ "--i": 0 } as React.CSSProperties}>H</span>
+            <span className="ink-char" style={{ "--i": 1 } as React.CSSProperties}>i</span>
+            <span
+              className="ink-char text-[22px] align-super"
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
+              ～
+            </span>
           </p>
           <h1 className="hand type font-bold text-ink-blue text-[22px] mt-3 leading-[1.3]">
             I&apos;m{" "}
             <span className="tracking-[0.12em] inline-flex">
-              <span className="inline-block -rotate-3">蔡</span>
-              <span className="inline-block rotate-2">振</span>
-              <span className="inline-block -rotate-1">昊</span>
+              <span className="ink-char inline-block -rotate-3" style={{ "--i": 3 } as React.CSSProperties}>蔡</span>
+              <span className="ink-char inline-block rotate-2" style={{ "--i": 4 } as React.CSSProperties}>振</span>
+              <span className="ink-char inline-block -rotate-1" style={{ "--i": 5 } as React.CSSProperties}>昊</span>
             </span>
           </h1>
 
@@ -73,7 +81,7 @@ export default function Home() {
               <Link
                 key={d.zh}
                 href={worksHref(d.tab)}
-                className="flex items-baseline gap-1.5 transition-opacity hover:opacity-70"
+                data-sfx="ink" className="flex items-baseline gap-1.5 transition-opacity hover:opacity-70"
               >
                 <span className={`hand font-bold text-marker text-[17px] leading-[1.4]${d.zh === "AIGC" ? " zh" : ""}`}>
                   {d.zh}
@@ -156,7 +164,7 @@ export default function Home() {
                 className="photo-shadow relative z-10 w-full h-auto block"
               />
             </div>
-            <span className="note type text-[13px] text-[#2b2b2b] mt-3 group-hover:text-marker">
+            <span className="ink-link note type text-[13px] text-[#2b2b2b] mt-3 group-hover:text-marker">
               try changing the channel →
             </span>
           </Link>
@@ -204,7 +212,14 @@ export default function Home() {
             className="hand type font-bold text-ink-blue leading-none"
             style={{ fontSize: px(0.068) }}
           >
-            Hi<span className="text-[0.3em] align-middle -mt-2 inline-block">～</span>
+            <span className="ink-char" style={{ "--i": 0 } as React.CSSProperties}>H</span>
+            <span className="ink-char" style={{ "--i": 1 } as React.CSSProperties}>i</span>
+            <span
+              className="ink-char text-[0.3em] align-middle -mt-2 inline-block"
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
+              ～
+            </span>
           </p>
           <h1
             className="hand type font-bold text-ink-blue leading-[1.2]"
@@ -212,9 +227,9 @@ export default function Home() {
           >
             I&apos;m{" "}
             <span className="tracking-[0.12em] inline-flex">
-              <span className="inline-block -rotate-3">蔡</span>
-              <span className="inline-block rotate-2">振</span>
-              <span className="inline-block -rotate-1">昊</span>
+              <span className="ink-char inline-block -rotate-3" style={{ "--i": 3 } as React.CSSProperties}>蔡</span>
+              <span className="ink-char inline-block rotate-2" style={{ "--i": 4 } as React.CSSProperties}>振</span>
+              <span className="ink-char inline-block -rotate-1" style={{ "--i": 5 } as React.CSSProperties}>昊</span>
             </span>
           </h1>
 
@@ -232,7 +247,7 @@ export default function Home() {
           >
             <Link
               href={worksHref("animation")}
-              className="flex items-baseline -rotate-2 transition-opacity hover:opacity-70"
+              data-sfx="ink" className="flex items-baseline -rotate-2 transition-opacity hover:opacity-70"
               style={{ columnGap: px(0.0088) }}
             >
               <span
@@ -250,7 +265,7 @@ export default function Home() {
             </Link>
             <Link
               href={worksHref("aigc")}
-              className="flex items-baseline transition-opacity hover:opacity-70"
+              data-sfx="ink" className="flex items-baseline transition-opacity hover:opacity-70"
               style={{ columnGap: px(0.0088) }}
             >
               <span
@@ -262,7 +277,7 @@ export default function Home() {
             </Link>
             <Link
               href={worksHref("design")}
-              className="flex items-baseline rotate-1 transition-opacity hover:opacity-70"
+              data-sfx="ink" className="flex items-baseline rotate-1 transition-opacity hover:opacity-70"
               style={{ columnGap: px(0.0088), marginLeft: px(0.014), marginTop: px(0.004) }}
             >
               <span
@@ -280,7 +295,7 @@ export default function Home() {
             </Link>
             <Link
               href={worksHref("video")}
-              className="flex items-baseline rotate-1 transition-opacity hover:opacity-70"
+              data-sfx="ink" className="flex items-baseline rotate-1 transition-opacity hover:opacity-70"
               style={{ columnGap: px(0.0088), marginLeft: px(0.006), marginTop: px(0.004) }}
             >
               <span
@@ -302,9 +317,9 @@ export default function Home() {
         {/* two decorative polaroids on the left page — kept low so they don't cover text */}
         <div
           className="absolute hidden md:block"
-          style={{ left: "11%", bottom: "12%", transform: "rotate(-4deg)" }}
+          style={{ left: "11%", bottom: "12%" }}
         >
-          <div className="relative">
+          <Magnet className="relative" baseRotate={-4} strength={0.2} max={11}>
             <div className="absolute overflow-hidden" style={POLAROID_INNER}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -324,13 +339,13 @@ export default function Home() {
               decoding="async"
               style={{ width: px(0.13) }}
             />
-          </div>
+          </Magnet>
         </div>
         <div
           className="absolute hidden md:block"
-          style={{ left: "24%", bottom: "12%", transform: "rotate(5deg)" }}
+          style={{ left: "24%", bottom: "12%" }}
         >
-          <div className="relative">
+          <Magnet className="relative" baseRotate={5} strength={0.2} max={11}>
             <div className="absolute overflow-hidden" style={POLAROID_INNER}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -350,7 +365,7 @@ export default function Home() {
               decoding="async"
               style={{ width: px(0.13) }}
             />
-          </div>
+          </Magnet>
         </div>
 
         {/* ===== RIGHT PAGE ===== */}
@@ -411,7 +426,7 @@ export default function Home() {
 
             <Link
               href="/works"
-              className="note type absolute text-[#2b2b2b] hover:text-marker"
+              className="ink-link note type absolute text-[#2b2b2b] hover:text-marker"
               style={{
                 left: "18%",
                 top: "36%",
