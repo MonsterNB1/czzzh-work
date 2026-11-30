@@ -58,6 +58,8 @@ export type DesignPlateGroup = {
   shots: string[];
   /** how dense the grid runs: 2 / 3 for posters, 4 / 6 for small assets */
   cols?: 1 | 2 | 3 | 4 | 6;
+  /** 一组图裁成同一个 5:4 画框，底边齐平 */
+  crop?: boolean;
   /** a link out to the full set, shown at the end of the group heading */
   more?: { href: string; label: string };
 };
@@ -293,6 +295,7 @@ export const designs: Record<string, DesignData> = {
           "/design/bluearchive/live-front.webp",
         ],
         cols: 3,
+        crop: true,
       },
       { label: "人物立牌", shots: ["/design/bluearchive/standee-sheet.webp"], cols: 2 },
       {

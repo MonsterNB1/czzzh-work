@@ -649,7 +649,7 @@ export default function DesignRoom({ work }: { work: DesignData }) {
                       <button
                         key={s}
                         onClick={() => setFocus([gi, si])}
-                        className="group relative block w-full break-inside-avoid text-left bg-white border border-[#e8e3d4] shadow-[0_10px_26px_-18px_rgba(60,45,25,0.6)] overflow-hidden transition-transform duration-300 hover:-translate-y-0.5"
+                        className={`group relative block w-full break-inside-avoid text-left bg-white border border-[#e8e3d4] shadow-[0_10px_26px_-18px_rgba(60,45,25,0.6)] overflow-hidden transition-transform duration-300 hover:-translate-y-0.5 ${g.crop ? "aspect-[5/4]" : ""}`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -657,7 +657,7 @@ export default function DesignRoom({ work }: { work: DesignData }) {
                           alt={`${work.title} ${g.label} ${si + 1}`}
                           loading="lazy"
                           decoding="async"
-                          className="block w-full h-auto"
+                          className={`block w-full ${g.crop ? "h-full object-cover" : "h-auto"}`}
                         />
                       </button>
                     ))}
