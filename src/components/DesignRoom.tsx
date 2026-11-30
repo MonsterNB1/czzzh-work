@@ -8,7 +8,9 @@ const thumbOf = (src: string) => src.replace(/\.webp$/, "-600.webp");
 
 /** plate grids: posters run 2–3 across, small assets 4 or 6 */
 const gridClass = (cols: number = 3) =>
-  cols >= 6
+  cols === 1
+    ? "grid grid-cols-1 gap-3 items-start"
+    : cols >= 6
     ? "grid grid-cols-4 gap-2 md:grid-cols-6 md:gap-3 items-start"
     : cols === 4
       ? "grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-3 items-start"

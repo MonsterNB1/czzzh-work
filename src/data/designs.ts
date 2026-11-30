@@ -281,14 +281,18 @@ export const designs: Record<string, DesignData> = {
     plates: [
       { label: "展陈主视觉", shots: series("bluearchive", "hero", 3) },
       {
-        label: "展台搭建 · 效果图与现场",
-        shots: ["/design/bluearchive/booth-render.webp", "/design/bluearchive/live-booth.webp"],
-        cols: 2,
+        label: "展台搭建 · 效果图",
+        shots: ["/design/bluearchive/booth-render.webp"],
+        cols: 1,
       },
       {
         label: "现场实拍 · 列车与展台",
-        shots: ["/design/bluearchive/live-train.webp", "/design/bluearchive/live-front.webp"],
-        cols: 2,
+        shots: [
+          "/design/bluearchive/live-booth.webp",
+          "/design/bluearchive/live-train.webp",
+          "/design/bluearchive/live-front.webp",
+        ],
+        cols: 3,
       },
       { label: "人物立牌", shots: ["/design/bluearchive/standee-sheet.webp"], cols: 2 },
       {
