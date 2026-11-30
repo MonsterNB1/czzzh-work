@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 
 /**
  * E2 — 白色手绘笔光标。
- * 笔尖精准压在指针上，笔身向左上斜 24°，像右手握笔的角度；
+ * 笔尖精准压在指针上，笔身朝右下延伸，方向和普通鼠标指针一致（尖在左上）；
  * 移动时笔身顺着横向速度再偏一点，按下时笔尖压纸。
  * 只在「有精确指针 + 没开减弱动效」的设备上接管，触屏一律用原来的手指。
  */
-const BASE_TILT = -24;
+const BASE_TILT = 135;
 
 export default function PencilCursor() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -83,7 +83,7 @@ export default function PencilCursor() {
 
   return (
     <span ref={ref} className="pencil-tip" aria-hidden="true">
-      <svg viewBox="0 0 28 28" width="34" height="34" fill="none">
+      <svg viewBox="0 0 28 28" width="42" height="42" fill="none">
         {/* 笔杆：白纸色、墨线勾边，边缘故意有点歪 */}
         <path
           d="M9.6 3.2 L18.2 2.6 L19.4 15.6 L10.6 16.2 Z"

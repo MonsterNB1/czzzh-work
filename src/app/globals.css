@@ -642,12 +642,12 @@ html.pencil-on button {
   left: 0;
   top: 0;
   z-index: 10050;
-  width: 34px;
-  height: 34px;
-  /* 笔尖（svg 里的 14, 25.6 按 34/28 放大）正好落在指针上 */
-  margin: -31px 0 0 -17px;
+  width: 42px;
+  height: 42px;
+  /* 笔尖（svg 里的 14, 25.6 按 42/28 放大）正好落在指针上 */
+  margin: -38px 0 0 -21px;
   pointer-events: none;
-  transform-origin: 17px 30.5px;
+  transform-origin: 21px 38px;
   will-change: transform;
   opacity: 0;
   transition: opacity 0.15s ease;
