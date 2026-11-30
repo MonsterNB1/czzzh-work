@@ -298,11 +298,6 @@ export const designs: Record<string, DesignData> = {
         crop: true,
       },
       { label: "人物立牌", shots: ["/design/bluearchive/standee-sheet.webp"], cols: 2 },
-      {
-        label: "官方视觉 · 学园与街景",
-        shots: ["/design/bluearchive/official-abydos.webp", "/design/bluearchive/official-street.webp"],
-        cols: 2,
-      },
     ],
   },
   xiaobingbing: {
