@@ -630,83 +630,6 @@ body {
   }
 }
 
-/* ——— C2：滚动速度 → 纸面轻微倾斜（由 ScrollSkew 写入 --skew） ——— */
-.skew-layer {
-  transform: skewY(var(--skew, 0deg));
-  transform-origin: 50% 0;
-  transition: transform 0.12s linear;
-  will-change: transform;
-}
-
-/* ——— D：章节切换，本子合上再打开 ——— */
-.book-close {
-  position: fixed;
-  inset: 0;
-  z-index: 9997;
-  pointer-events: none;
-  overflow: hidden;
-  animation: bookclose-fade 0.58s ease-in both;
-}
-.book-close__side {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.6%;
-  background: var(--paper);
-  animation-duration: 0.42s;
-  animation-timing-function: cubic-bezier(0.3, 0.85, 0.28, 1);
-  animation-fill-mode: both;
-}
-.book-close__side--left {
-  left: 0;
-  transform-origin: left center;
-  box-shadow: 14px 0 30px -18px rgba(60, 45, 25, 0.55) inset;
-  animation-name: bookclose-left;
-  background-image: linear-gradient(to right, #f0ebdc, #f7f3e8 62%);
-}
-.book-close__side--right {
-  right: 0;
-  transform-origin: right center;
-  box-shadow: -14px 0 30px -18px rgba(60, 45, 25, 0.55) inset;
-  animation-name: bookclose-right;
-  background-image: linear-gradient(to left, #f0ebdc, #f7f3e8 62%);
-}
-/* 中缝：两片纸合上时压出来的一道折痕 */
-.book-close__spine {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  background: linear-gradient(
-    to bottom,
-    rgba(60, 45, 25, 0) 0%,
-    rgba(60, 45, 25, 0.4) 22%,
-    rgba(60, 45, 25, 0.4) 78%,
-    rgba(60, 45, 25, 0) 100%
-  );
-  opacity: 0;
-  animation: bookclose-spine 0.42s ease-out both;
-}
-@keyframes bookclose-left {
-  from { transform: translateX(-101.5%) rotate(-0.6deg); }
-  to { transform: translateX(0) rotate(0deg); }
-}
-@keyframes bookclose-right {
-  from { transform: translateX(101.5%) rotate(0.6deg); }
-  to { transform: translateX(0) rotate(0deg); }
-}
-@keyframes bookclose-spine {
-  0%, 55% { opacity: 0; }
-  78% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes bookclose-fade {
-  0%, 64% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
 /* ——— E2：铅笔光标（只在有精确指针的设备上启用） ——— */
 html.pencil-on,
 html.pencil-on body,
@@ -719,54 +642,26 @@ html.pencil-on button {
   left: 0;
   top: 0;
   z-index: 10050;
-  width: 26px;
-  height: 26px;
-  margin: -22px 0 0 -3px; /* 笔尖落在指针位置 */
+  width: 34px;
+  height: 34px;
+  /* 笔尖（svg 里的 14, 25.6 按 34/28 放大）正好落在指针上 */
+  margin: -31px 0 0 -17px;
   pointer-events: none;
-  transform-origin: 3px 22px;
+  transform-origin: 17px 30.5px;
   will-change: transform;
-  mix-blend-mode: multiply;
   opacity: 0;
   transition: opacity 0.15s ease;
+  filter: drop-shadow(1px 2px 2px rgba(60, 50, 30, 0.28));
 }
 .pencil-tip[data-visible="true"] {
-  opacity: 0.92;
+  opacity: 0.96;
 }
 .pencil-tip__press {
-  transform: scale(0.92);
-  transition: transform 0.12s ease;
+  scale: 0.92;
+  transition: scale 0.12s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ink-char { animation: none; clip-path: none; }
   .ink-link::after { transition: none; }
-  .skew-layer { transform: none !important; }
-  .book-close { display: none; }
-}
-
-/* ——— B1：胶片条的齿孔 ——— */
-.film-sprocket {
-  height: 8px;
-  margin: 4px 0;
-  border-radius: 2px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(245, 241, 230, 0.62) 0 9px,
-    rgba(245, 241, 230, 0) 9px 26px
-  );
-  background-size: 26px 8px;
-}
-
-/* 卡片整体 hover 时，里面的描边也跟着画出来 */
-.group:hover .ink-link::after {
-  background-size: 100% 100%;
-}
-/* 页面里常驻可点的文字链接：默认一条淡线，hover 画满 */
-.ink-link--faint::after {
-  background-size: 60% 100%;
-  opacity: 0.7;
-}
-.ink-link--faint:hover::after {
-  background-size: 100% 100%;
-  opacity: 1;
 }

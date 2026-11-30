@@ -6,7 +6,6 @@ import PaperClicks from "@/components/PaperClicks";
 import PaperTurn from "@/components/PaperTurn";
 import CanvasNotice from "@/components/CanvasNotice";
 import PencilCursor from "@/components/effects/PencilCursor";
-import ScrollSkew from "@/components/effects/ScrollSkew";
 
 // Latin / geometric sans — Poppins
 const poppins = Poppins({
@@ -41,9 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <PaperClicks />
         <PaperTurn />
-        <ScrollSkew />
-        <PencilCursor />
         <main className="flex-1">{children}</main>
+        <PencilCursor />
         <CanvasNotice />
       </body>
     </html>

@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import FilmStrip from "@/components/effects/FilmStrip";
 import { aigcOrder, animationOrder, videoOrder, works } from "@/data/works";
 import { designOrder, designs } from "@/data/designs";
 
@@ -162,13 +160,10 @@ function AnimationIndex({
   items,
   open,
   mode,
-  hideCover = false,
 }: {
   items: Item[];
   open: (e: React.MouseEvent, it: Item) => void;
   mode: "phone" | "desktop";
-  /** 上面已经有胶片条时，列表不再重复贴封面 */
-  hideCover?: boolean;
 }) {
   return (
     <div className="mt-7 md:mt-11 space-y-6 md:space-y-9">
@@ -180,7 +175,6 @@ function AnimationIndex({
           onClick={(e) => open(e, it)}
           className={`group flex gap-4 md:gap-7 items-start ${it.slug ? "cursor-pointer" : "cursor-default"}`}
         >
-          {hideCover ? null : (
           <div className="shrink-0 w-[116px] md:w-[232px] flex justify-start">
             <div
               className={`relative bg-[#fbf9f1] shadow-[0_14px_26px_-14px_rgba(60,45,25,0.6)] transition-transform duration-300 ease-out group-hover:-translate-y-1 ${
@@ -222,7 +216,6 @@ function AnimationIndex({
               </div>
             </div>
           </div>
-          )}
 
           <div className="flex-1 min-w-0">
             <div className="flex items-baseline gap-2 flex-wrap">
@@ -266,13 +259,10 @@ function ProjectIndex({
   groups,
   open,
   mode,
-  preview,
 }: {
   groups: { label?: string; items: Item[] }[];
   open: (e: React.MouseEvent, it: Item) => void;
   mode: "phone" | "desktop";
-  /** B3：点封面先展开看大图，确认后再进项目 */
-  preview?: (it: Item, e: React.MouseEvent) => void;
 }) {
   const tilts = [-1.1, 0.8, -0.6, 1.2, -0.9];
 
@@ -301,15 +291,7 @@ function ProjectIndex({
                     }`}
                   >
                     <div
-                      onClickCapture={(e) => {
-                        if (!preview) return;
-                        e.preventDefault();
-                        e.stopPropagation();
-                        preview(it, e);
-                      }}
-                      className={`relative bg-[#fbf9f1] p-[5px] pb-[26px] md:p-[9px] md:pb-[34px] shadow-[0_4px_10px_-4px_rgba(60,45,25,0.35),0_28px_50px_-30px_rgba(60,45,25,0.75)] transition-transform duration-300 ease-out group-hover:-translate-y-1 ${
-                        preview ? "cursor-zoom-in" : ""
-                      }`}
+                      className="relative bg-[#fbf9f1] p-[5px] pb-[26px] md:p-[9px] md:pb-[34px] shadow-[0_4px_10px_-4px_rgba(60,45,25,0.35),0_28px_50px_-30px_rgba(60,45,25,0.75)] transition-transform duration-300 ease-out group-hover:-translate-y-1"
                       style={{ rotate: `${tilts[idx % tilts.length]}deg` }}
                     >
                       <span
@@ -469,38 +451,14 @@ const TABS_DROP = 30; // idle cards dip down; the active one is pulled back up
 export default function WorksPage() {
   // the home page's four disciplines open the matching tab via ?tab=video etc.
   // read the query once on mount so the initial tab matches the link that opened it
-  // 首帧固定在第 0 个 tab，等服务端渲染完再读 ?tab=：
-  // 否则 SSR 和客户端各算一次，会撞出 hydration mismatch
-  const [active, setActive] = useState(0);
-  useEffect(() => {
+  const [active, setActive] = useState(() => {
+    if (typeof window === "undefined") return 0;
     const tab = new URLSearchParams(window.location.search).get("tab");
     const idx = sections.findIndex((s) => s.key === tab);
-    if (idx > 0) setActive(idx);
-  }, []);
-
+    return idx >= 0 ? idx : 0;
+  });
   const current = sections[active];
   const router = useRouter();
-
-  // B3：封面先展开成大图，位置从被点的那一角长出来，确认后才进项目
-  const [preview, setPreview] = useState<{ item: Item; ox: string; oy: string } | null>(null);
-
-  const openPreview = (it: Item, e: React.MouseEvent) => {
-    const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    setPreview({
-      item: it,
-      ox: `${Math.max(4, Math.min(96, ((e.clientX - box.left) / box.width) * 100))}%`,
-      oy: `${Math.max(4, Math.min(96, ((e.clientY - box.top) / box.height) * 100))}%`,
-    });
-  };
-
-  useEffect(() => {
-    if (!preview) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPreview(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [preview]);
 
   // 换页的纸页抬起由全局 PaperTurn 接管，这里只负责跳转
   const open = (e: React.MouseEvent, it: Item) => {
@@ -540,7 +498,7 @@ export default function WorksPage() {
           {current.key === "animation" || current.key === "video" ? (
             <AnimationIndex items={current.groups[0].items} open={open} mode="phone" />
           ) : (
-            <ProjectIndex groups={current.groups} open={open} mode="phone" preview={openPreview} />
+            <ProjectIndex groups={current.groups} open={open} mode="phone" />
           )}
 
         </div>
@@ -618,7 +576,6 @@ export default function WorksPage() {
           bottom: "0",
         }}
       >
-        <div className="skew-layer">
         <div key={current.key} className="pt-16 pb-28 px-16 sheet-content mx-auto max-w-[820px]">
           {/* category as the page title */}
           <div className="flex items-baseline justify-center gap-3">
@@ -627,27 +584,11 @@ export default function WorksPage() {
           </div>
 
           {current.key === "animation" || current.key === "video" ? (
-            <FilmStrip
-              items={current.groups[0].items
-                .filter((it) => it.cover)
-                .map((it) => ({
-                  key: it.slug ?? it.title,
-                  title: it.title,
-                  cover: it.cover,
-                  thumb: it.thumb,
-                  en: it.en,
-                  href: it.slug ? `/works/${it.slug}` : it.href,
-                }))}
-            />
-          ) : null}
-
-          {current.key === "animation" || current.key === "video" ? (
-            <AnimationIndex items={current.groups[0].items} open={open} mode="desktop" hideCover />
+            <AnimationIndex items={current.groups[0].items} open={open} mode="desktop" />
           ) : (
-            <ProjectIndex groups={current.groups} open={open} mode="desktop" preview={openPreview} />
+            <ProjectIndex groups={current.groups} open={open} mode="desktop" />
           )}
 
-        </div>
         </div>
       </div>
 
@@ -668,107 +609,6 @@ export default function WorksPage() {
       </div>
 
       {/* ===== 纸页抬起转场由 layout 里的 PaperTurn 统一处理 ===== */}
-
-      {/* B3：封面展开 */}
-      <AnimatePresence>
-        {preview ? (
-          <motion.div
-            key="preview"
-            className="fixed inset-0 z-[9600] flex items-center justify-center p-4 md:p-10"
-            style={{ background: "rgb(22 20 18 / 0.46)", backdropFilter: "blur(4px)" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            onClick={() => setPreview(null)}
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={preview.item.title}
-              className="relative max-h-full w-full max-w-[900px] overflow-y-auto bg-[#fbf9f1] p-2.5 pb-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] md:p-4 md:pb-7"
-              style={{ transformOrigin: `${preview.ox} ${preview.oy}` }}
-              initial={{ scale: 0.34, opacity: 0.55 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 210, damping: 26 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span className="tape -top-2 left-8 rotate-[-3deg]" style={{ width: 52, height: 13 }} />
-              <button
-                type="button"
-                onClick={() => setPreview(null)}
-                aria-label="关闭"
-                className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center bg-[#fbf9f1]/85 text-[18px] leading-none text-[#6b6557] hover:text-marker md:right-3 md:top-3"
-              >
-                ×
-              </button>
-
-              {preview.item.cover ? (
-                <picture className="block overflow-hidden bg-[#f1eee3]">
-                  <source media="(max-width: 767px)" srcSet={preview.item.thumb ?? preview.item.cover} />
-                  <img
-                    src={preview.item.cover}
-                    alt={preview.item.title}
-                    decoding="async"
-                    className="block max-h-[58vh] w-full object-contain"
-                  />
-                </picture>
-              ) : null}
-
-              <div className="px-3 pt-4 md:px-4 md:pt-5">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h2 className="hand text-[26px] font-bold text-ink-blue leading-none md:text-[34px]">
-                    {preview.item.title}
-                  </h2>
-                  <span className="note type text-[11px] text-[#6f6f66] md:text-[12.5px]">
-                    {preview.item.en}
-                  </span>
-                </div>
-                {preview.item.desc ? (
-                  <p className="note mt-2.5 max-w-[620px] text-[13px] leading-[1.7] text-[#2f2f2c] md:text-[14px]">
-                    {preview.item.desc}
-                  </p>
-                ) : null}
-                <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1">
-                  {preview.item.meta?.map((m) => (
-                    <span key={m} className="note text-[11px] text-[#7d7d73]">
-                      · {m}
-                    </span>
-                  ))}
-                </div>
-
-                {(() => {
-                  const href = preview.item.href ?? (preview.item.slug ? `/works/${preview.item.slug}` : undefined);
-                  if (!href) return null;
-                  return (
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                      <Link
-                        href={href}
-                        data-sfx="turn"
-                        className="inline-flex items-center gap-2 bg-marker px-4 py-2.5 hand text-[13px] font-bold text-[#fbf9f1] shadow-[3px_3px_0_rgba(43,43,43,0.85)] transition-transform hover:-translate-y-0.5 md:text-[14px]"
-                      >
-                        <span
-                          className="inline-block h-0 w-0 border-y-[5px] border-y-transparent border-l-[8px] border-l-current"
-                          aria-hidden
-                        />
-                        {preview.item.cta ?? "进入项目"}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => setPreview(null)}
-                        className="note text-[12px] text-[#6b6557] underline underline-offset-4 hover:text-marker"
-                      >
-                        先看看，关掉
-                      </button>
-                    </div>
-                  );
-                })()}
-              </div>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </>
   );
 }
