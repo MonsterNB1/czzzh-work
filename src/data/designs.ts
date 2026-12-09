@@ -313,7 +313,6 @@ export const designs: Record<string, DesignData> = {
       { label: "选手应援横幅", shots: local("xiaobingbing", "xbb", 7).slice(2) },
       { label: "稀有收藏卡", shots: local("xiaobingbing", "xbb", 11).slice(7) },
       { label: "周边", shots: local("xiaobingbing", "xbb", 13).slice(11) },
-      { label: "品牌标识", shots: ["/design/xiaobingbing/xbb-14.webp"] },
     ],
   },
   snk: {
