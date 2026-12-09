@@ -215,7 +215,7 @@ export const designs: Record<string, DesignData> = {
     plates: [
       { label: "赛季战令宣传封面", shots: hd("pass", 5) },
       { label: "社区更新公告", shots: hd("notice", 4), cols: 2 },
-      { label: "KV · 主视觉", shots: local("quzhu", "kv", 6), cols: 2 },
+      { label: "KV · 主视觉", shots: local("quzhu", "kv", 10), cols: 2 },
       { label: "版本上架五图", shots: local("quzhu", "five", 5), cols: 2, lead: true },
       { label: "角色展示海报系列", shots: hd("char", 6) },
       { label: "节日活动海报系列", shots: hd("festival", 4) },
