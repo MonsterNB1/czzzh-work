@@ -60,6 +60,10 @@ export type DesignPlateGroup = {
   cols?: 1 | 2 | 3 | 4 | 6;
   /** 一组图裁成同一个 5:4 画框，底边齐平 */
   crop?: boolean;
+  /** 比例不同的图套进同一个画框（如 "4/5"），原图等比缩放居中，四周留白 */
+  frame?: string;
+  /** 第一张走通栏，剩下的再进网格 */
+  lead?: boolean;
   /** a link out to the full set, shown at the end of the group heading */
   more?: { href: string; label: string };
 };
@@ -210,11 +214,12 @@ export const designs: Record<string, DesignData> = {
     boards: [`${MEDIA}/design/quzhu/board-01.webp`],
     plates: [
       { label: "赛季战令宣传封面", shots: hd("pass", 5) },
-      { label: "社区更新公告", shots: hd("notice", 4) },
-      { label: "KV · 主视觉", shots: hd("kv", [7, 2]) },
+      { label: "社区更新公告", shots: hd("notice", 4), cols: 2 },
+      { label: "KV · 主视觉", shots: local("quzhu", "kv", 6), cols: 2 },
+      { label: "版本上架五图", shots: local("quzhu", "five", 5), cols: 2, lead: true },
       { label: "角色展示海报系列", shots: hd("char", 6) },
       { label: "节日活动海报系列", shots: hd("festival", 4) },
-      { label: "游戏月历系列", shots: hd("calendar", 7) },
+      { label: "游戏月历系列", shots: hd("calendar", 7), cols: 4, frame: "4/5" },
       {
         label: "游戏内部美术资源 · 表情包 & 聊天表情",
         shots: hd("sticker", 12),
@@ -229,7 +234,8 @@ export const designs: Record<string, DesignData> = {
         cols: 2,
         more: { href: "/works/design/quzhu/journal", label: "全 7 件" },
       },
-      { label: "线下物料", shots: hd("offline", 4), cols: 4 },
+      { label: "线下物料 · 展位挂画", shots: ["/design/quzhu/offline-hang.webp"], cols: 1 },
+      { label: "线下物料 · 人物竖幅", shots: local("quzhu", "banner", 8), cols: 4 },
     ],
   },
   bluearchive: {
@@ -441,8 +447,8 @@ export const designs: Record<string, DesignData> = {
     sub: "线下展台物料",
     en: "OFFLINE BOOTH KIT · RO3",
     group: "游戏项目",
-    credit: "展台物料独立设计 / 制作 · 官方立绘与宣传图引自游戏官网",
-    desc: "仙境传说 3 的线下展台物料。从展台规则牌、通缉令集章、手举牌到一米栏插牌和 logo 贴，玩家从排队到领周边，每一步都有对应的牌子接住。",
+    credit: "展台物料独立设计 / 制作 · 角色立绘引自游戏官网",
+    desc: "仙境传说 3 的线下展台物料。从展台规则牌、通缉令集章、手举牌到一米栏插牌和 logo 贴，一条动线把排队的人一步步带进展台深处——盖章、认角色、领周边，每一站都留了让玩家自己动手的环节。",
     meta: ["展台规则牌 / 通缉令", "手举牌 / 插牌 / 展台标识"],
     heroHidden: true,
     cover: "/design/ro3/ro3-09.webp",
@@ -464,12 +470,12 @@ export const designs: Record<string, DesignData> = {
       {
         label: "通缉令 · 集章",
         shots: ["/design/ro3/wanted-sheet.webp"],
-        cols: 2,
+        cols: 1,
       },
       { label: "手举牌", shots: local("ro3", "ro3", 12).slice(8) },
       { label: "一米栏插牌", shots: local("ro3", "ro3", 14).slice(12) },
       {
-        label: "官方角色立绘",
+        label: "角色立绘",
         shots: [
           "/design/ro3/official-c1.webp",
           "/design/ro3/official-c2.webp",
@@ -477,11 +483,6 @@ export const designs: Record<string, DesignData> = {
           "/design/ro3/official-c4.webp",
         ],
         cols: 4,
-      },
-      {
-        label: "官方宣传图",
-        shots: ["/design/ro3/official-p1.webp", "/design/ro3/official-p2.webp"],
-        cols: 2,
       },
     ],
   },
