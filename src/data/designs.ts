@@ -219,7 +219,8 @@ export const designs: Record<string, DesignData> = {
       { label: "版本上架五图", shots: local("quzhu", "five", 5), cols: 2, lead: true },
       { label: "角色展示海报系列", shots: hd("char", 6) },
       { label: "节日活动海报系列", shots: hd("festival", 4) },
-      { label: "游戏月历系列", shots: hd("calendar", 7), cols: 4, frame: "4/5" },
+      { label: "游戏月历系列", shots: hd("calendar", [2, 3, 4, 5, 6]), cols: 3, frame: "16/9" },
+      { label: "游戏月历 · 竖版壁纸", shots: hd("calendar", [1, 7]), cols: 2 },
       {
         label: "游戏内部美术资源 · 表情包 & 聊天表情",
         shots: hd("sticker", 12),
@@ -466,14 +467,14 @@ export const designs: Record<string, DesignData> = {
       imageSmall: "/design/ro3/kv-official-900.webp",
     },
     plates: [
-      { label: "展台规则牌", shots: local("ro3", "ro3", 4) },
+      { label: "展台规则牌", shots: local("ro3", "ro3", 4), cols: 2 },
       {
         label: "通缉令 · 集章",
         shots: ["/design/ro3/wanted-sheet.webp"],
         cols: 1,
       },
-      { label: "手举牌", shots: local("ro3", "ro3", 12).slice(8) },
-      { label: "一米栏插牌", shots: local("ro3", "ro3", 14).slice(12) },
+      { label: "手举牌", shots: local("ro3", "ro3", 12).slice(8), cols: 2 },
+      { label: "一米栏插牌", shots: local("ro3", "ro3", 14).slice(12), cols: 2 },
       {
         label: "角色立绘",
         shots: [
