@@ -141,12 +141,6 @@ const local = (slug: string, key: string, count: number) =>
     `/design/${slug}/${key}-${String(i + 1).padStart(2, "0")}.webp`,
   );
 
-/** a run of plates uploaded as <slug>/<key>-01.webp, -02.webp ... */
-const series = (slug: string, key: string, count: number) =>
-  Array.from({ length: count }, (_, i) =>
-    `${MEDIA}/design/${slug}/${key}-${String(i + 1).padStart(2, "0")}.webp`,
-  );
-
 /** 驱入虚空：重出的大图在 design/quzhu/hd/ 下，编号同样是两位数 */
 const hd = (key: string, n: number | number[]) =>
   (Array.isArray(n) ? n : Array.from({ length: n }, (_, i) => i + 1)).map(
@@ -281,7 +275,14 @@ export const designs: Record<string, DesignData> = {
       },
     ],
     plates: [
-      { label: "展陈主视觉", shots: series("bluearchive", "hero", 3) },
+      {
+        label: "展陈主视觉",
+        shots: [
+          `${MEDIA}/design/bluearchive/hero-01.webp`,
+          `${MEDIA}/design/bluearchive/hero-03.webp`,
+        ],
+        cols: 2,
+      },
       {
         label: "展台搭建 · 效果图",
         shots: ["/design/bluearchive/booth-render.webp"],
