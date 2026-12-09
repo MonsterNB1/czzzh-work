@@ -290,7 +290,7 @@ export const designs: Record<string, DesignData> = {
         cols: 3,
         crop: true,
       },
-      { label: "人物立牌", shots: ["/design/bluearchive/standee-sheet.webp"], cols: 2 },
+      { label: "人物立牌", shots: ["/design/bluearchive/standee-sheet.webp"], cols: 1 },
     ],
   },
   xiaobingbing: {
