@@ -630,37 +630,6 @@ body {
   }
 }
 
-/* ——— E2：铅笔光标（只在有精确指针的设备上启用） ——— */
-html.pencil-on,
-html.pencil-on body,
-html.pencil-on a,
-html.pencil-on button {
-  cursor: none;
-}
-.pencil-tip {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 10050;
-  width: 42px;
-  height: 42px;
-  /* 笔尖（svg 里的 14, 25.6 按 42/28 放大）正好落在指针上 */
-  margin: -38px 0 0 -21px;
-  pointer-events: none;
-  transform-origin: 21px 38px;
-  will-change: transform;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-  filter: drop-shadow(1px 2px 2px rgba(60, 50, 30, 0.28));
-}
-.pencil-tip[data-visible="true"] {
-  opacity: 0.96;
-}
-.pencil-tip__press {
-  scale: 0.92;
-  transition: scale 0.12s ease;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ink-char { animation: none; clip-path: none; }
   .ink-link::after { transition: none; }
