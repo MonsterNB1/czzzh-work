@@ -276,14 +276,6 @@ export const designs: Record<string, DesignData> = {
     ],
     plates: [
       {
-        label: "展陈主视觉",
-        shots: [
-          `${MEDIA}/design/bluearchive/hero-01.webp`,
-          `${MEDIA}/design/bluearchive/hero-03.webp`,
-        ],
-        cols: 2,
-      },
-      {
         label: "展台搭建 · 效果图",
         shots: ["/design/bluearchive/booth-render.webp"],
         cols: 1,
