@@ -10,6 +10,8 @@ const thumbOf = (src: string) => src.replace(/\.webp$/, "-600.webp");
 const gridClass = (cols: number = 3) =>
   cols === 1
     ? "grid grid-cols-1 gap-3 items-start"
+    : cols >= 8
+    ? "grid grid-cols-4 gap-2 md:grid-cols-8 md:gap-2.5 items-start"
     : cols >= 6
     ? "grid grid-cols-4 gap-2 md:grid-cols-6 md:gap-3 items-start"
     : cols === 4
@@ -656,9 +658,14 @@ export default function DesignRoom({ work }: { work: DesignData }) {
                           g.lead && si === 0 ? "col-span-full" : ""
                         } ${g.crop ? "aspect-[5/4]" : ""} ${g.frame ? "p-2 md:p-3" : ""}`}
                       >
+                        {/* 通栏首图铺满整行，600 缩略图放大就糊，这里直接给原图 */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={thumbOf(s)}
+                          src={g.lead && si === 0 ? s : thumbOf(s)}
+                          srcSet={
+                            g.lead && si === 0 ? `${thumbOf(s)} 600w, ${s} 1600w` : undefined
+                          }
+                          sizes={g.lead && si === 0 ? "(min-width: 1064px) 920px, 92vw" : undefined}
                           alt={`${work.title} ${g.label} ${si + 1}`}
                           loading="lazy"
                           decoding="async"

@@ -57,7 +57,7 @@ export type DesignPlateGroup = {
   label: string;
   shots: string[];
   /** how dense the grid runs: 2 / 3 for posters, 4 / 6 for small assets */
-  cols?: 1 | 2 | 3 | 4 | 6;
+  cols?: 1 | 2 | 3 | 4 | 6 | 8;
   /** 一组图裁成同一个 5:4 画框，底边齐平 */
   crop?: boolean;
   /** 比例不同的图套进同一个画框（如 "4/5"），原图等比缩放居中，四周留白 */
@@ -215,7 +215,8 @@ export const designs: Record<string, DesignData> = {
     plates: [
       { label: "赛季战令宣传封面", shots: hd("pass", 5) },
       { label: "社区更新公告", shots: hd("notice", 4), cols: 2 },
-      { label: "KV · 主视觉", shots: local("quzhu", "kv", 10), cols: 2 },
+      // KV 06 / 10 与下方「角色展示海报系列」重复，不放
+      { label: "KV · 主视觉", shots: local("quzhu", "kv", 10).filter((_, i) => i !== 5 && i !== 9), cols: 2 },
       { label: "版本上架五图", shots: local("quzhu", "five", 5), cols: 2, lead: true },
       { label: "角色展示海报系列", shots: hd("char", 6) },
       { label: "节日活动海报系列", shots: hd("festival", 4) },
@@ -236,7 +237,7 @@ export const designs: Record<string, DesignData> = {
         more: { href: "/works/design/quzhu/journal", label: "全 7 件" },
       },
       { label: "线下物料 · 展位挂画", shots: ["/design/quzhu/offline-hang.webp"], cols: 1 },
-      { label: "线下物料 · 人物竖幅", shots: local("quzhu", "banner", 8), cols: 4 },
+      { label: "线下物料 · 人物竖幅", shots: local("quzhu", "banner", 8), cols: 8 },
     ],
   },
   bluearchive: {
