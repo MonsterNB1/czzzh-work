@@ -638,15 +638,6 @@ export default function DesignRoom({ work }: { work: DesignData }) {
                     <span className="hand text-[13px] md:text-[15px] text-marker">{g.label}</span>
                     <span className="hand type text-[10px] text-[#a8a49a]">{g.shots.length}</span>
                     <span className="flex-1 h-px bg-[#e4dfd0]" />
-                    {g.more ? (
-                      <Link
-                        href={g.more.href}
-                        className="group hand text-[11px] md:text-[12px] text-marker hover:underline underline-offset-4"
-                      >
-                        {g.more.label}
-                        <span className="ml-1 inline-block transition-transform group-hover:translate-x-0.5">→</span>
-                      </Link>
-                    ) : null}
                   </div>
                   <div className={gridClass(g.cols)}>
                     {g.shots.map((s, si) => (
@@ -676,6 +667,24 @@ export default function DesignRoom({ work }: { work: DesignData }) {
                       </button>
                     ))}
                   </div>
+                  {/* 目录式「更多」：整条可点，像书末的索引行 */}
+                  {g.more ? (
+                    <Link
+                      href={g.more.href}
+                      className="group mt-3 flex items-center gap-2.5 border-y border-[#e4dfd0] px-1.5 py-2.5 text-marker transition-colors duration-300 hover:bg-[#d9303a]/[0.055] md:py-3"
+                    >
+                      <span className="hand whitespace-nowrap text-[12.5px] md:text-[13.5px]">
+                        {g.more.label}
+                      </span>
+                      <span className="h-0 flex-1 border-b border-dotted border-[#c9c2ae]" />
+                      <span className="hand inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] md:text-[13.5px]">
+                        看完整本
+                        <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                          →
+                        </span>
+                      </span>
+                    </Link>
+                  ) : null}
                 </div>
               ))}
             </div>
