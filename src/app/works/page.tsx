@@ -378,7 +378,7 @@ function ProjectIndex({
                               alt=""
                               aria-hidden="true"
                               decoding="async"
-                              className="pointer-events-none select-none absolute bottom-0 left-0 w-[21%] h-auto"
+                              className="pointer-events-none select-none absolute bottom-0 left-0 w-[30%] h-auto"
                             />
                           ) : null}
                         </div>
