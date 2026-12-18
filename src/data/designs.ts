@@ -93,6 +93,8 @@ export type DesignData = {
   cover?: string;
   /** -600 variant of the cover, served to narrow screens */
   thumb?: string;
+  /** 列表页封面左下角叠的透明 logo（cover 本身不带标时用） */
+  coverLogo?: string;
   /** the brand mark shown instead of a cover on the index, when the project reads better as a logo */
   logo?: string;
   /** which board the mark is printed on: paper-white or ink */
@@ -163,8 +165,9 @@ export const designs: Record<string, DesignData> = {
     meta: ["主视觉 / 版本宣发", "海报 / 公告 / 月历", "表情包 / 周边 / 线下"],
     hero: `${MEDIA}/design/quzhu/hd/hero.webp`,
     heroSmall: `${MEDIA}/design/quzhu/hd/hero-1200.webp`,
-    cover: `${MEDIA}/design/quzhu/hd/cover.webp`,
-    thumb: `${MEDIA}/design/quzhu/hd/cover-600.webp`,
+    cover: `${MEDIA}/design/quzhu/hd/hero.webp`,
+    thumb: `${MEDIA}/design/quzhu/hd/hero-1200.webp`,
+    coverLogo: "/design/quzhu/logo.webp",
     brief: [
       {
         label: "项目",

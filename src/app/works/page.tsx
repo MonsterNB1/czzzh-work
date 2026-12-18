@@ -18,6 +18,8 @@ type Item = {
   href?: string;
   /** explicit narrow-screen variant of the cover */
   thumb?: string;
+  /** 叠在封面左下角的透明 logo */
+  coverLogo?: string;
   /** a brand mark that replaces the cover on the index card */
   logo?: string;
   /** the board the mark sits on: paper-white or ink */
@@ -93,6 +95,7 @@ const designItems: (Item & { group: string })[] = designOrder.map((slug) => {  c
     shape: d.shape,
     group: d.group,
     thumb: d.thumb,
+    coverLogo: d.coverLogo,
     logo: d.logo,
     logoPlate: d.logoPlate,
     logoBg: d.logoBg,
@@ -345,7 +348,7 @@ function ProjectIndex({
                           />
                         </div>
                       ) : (
-                        <div className="overflow-hidden bg-[#f1eee3] border border-[#e2dccb]">
+                        <div className="relative overflow-hidden bg-[#f1eee3] border border-[#e2dccb]">
                           <picture className="block w-full">
                             {mode === "phone" ? (
                               <source
@@ -368,6 +371,16 @@ function ProjectIndex({
                               className="block w-full h-auto object-contain"
                             />
                           </picture>
+                          {it.coverLogo ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={it.coverLogo}
+                              alt=""
+                              aria-hidden="true"
+                              decoding="async"
+                              className="pointer-events-none select-none absolute bottom-0 left-0 w-[21%] h-auto"
+                            />
+                          ) : null}
                         </div>
                       )}
                       <div className="hand type text-[10px] md:text-[11px] text-marker leading-none text-center absolute left-2 right-2 bottom-[8px] md:bottom-[12px]">
