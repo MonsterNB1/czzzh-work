@@ -125,7 +125,7 @@ export const works: Record<string, WorkData> = {
   quzhu_videos: {
     slug: "quzhu_videos",
     title: "《驱入虚空》PV 与实机",
-    en: "GAME TRAILERS · 2024",
+    en: "GAME TRAILERS · 2025",
     cat: "视频",
     desc: "《驱入虚空》的版本 PV 和实机片。公测、实机、一周年、2.0 几个版本的 PV，三个角色展示，还有「搜集暗令」系列实机，共 13 条，PV 剪辑都是独立做的。",
     meta: ["PV 剪辑 / 动效包装 / 字幕", "角色展示与实机演示"],
