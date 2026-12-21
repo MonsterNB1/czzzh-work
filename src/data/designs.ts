@@ -312,7 +312,7 @@ export const designs: Record<string, DesignData> = {
     group: "游戏项目",
     credit: "全部物料独立设计 / 制作",
     desc: "小冰冰传奇成为 XG 战队 2026 赛季官方赞助商，围绕这件事做了一整套应援物料：选手横幅、双面手举牌、稀有收藏卡、角色冰箱贴。",
-    meta: ["应援 KV / 选手横幅", "收藏卡 / 冰箱贴"],
+    meta: ["应援 KV / 选手横幅", "收藏卡 / 冰箱贴", "圆扇 / 礼品袋 / 票根"],
     cover: "/design/xiaobingbing/xbb-01.webp",
     thumb: "/design/xiaobingbing/xbb-01-600.webp",
     logo: `${MEDIA}/design/logos/xiaobingbing.webp`,
@@ -323,7 +323,27 @@ export const designs: Record<string, DesignData> = {
       { label: "应援 KV & 手举牌", shots: ["/design/xiaobingbing/xbb-01.webp", "/design/xiaobingbing/xbb-02.webp"] },
       { label: "选手应援横幅", shots: local("xiaobingbing", "xbb", 7).slice(2) },
       { label: "稀有收藏卡", shots: local("xiaobingbing", "xbb", 11).slice(7) },
-      { label: "周边", shots: local("xiaobingbing", "xbb", 13).slice(11) },
+      {
+        label: "周边 · 圆扇 & 礼品袋",
+        shots: ["/design/xiaobingbing/xbb-15.webp", "/design/xiaobingbing/xbb-16.webp"],
+        cols: 2,
+      },
+      {
+        label: "周边 · 冰箱贴",
+        shots: [
+          "/design/xiaobingbing/xbb-12.webp",
+          "/design/xiaobingbing/xbb-13.webp",
+          "/design/xiaobingbing/xbb-17.webp",
+          "/design/xiaobingbing/xbb-18.webp",
+        ],
+        cols: 2,
+      },
+      {
+        label: "周边 · 纪念票根",
+        shots: ["/design/xiaobingbing/xbb-19.webp", "/design/xiaobingbing/xbb-20.webp"],
+        cols: 1,
+      },
+      { label: "周边 · 降温冰贴", shots: ["/design/xiaobingbing/xbb-21.webp"], cols: 1 },
     ],
   },
   snk: {
