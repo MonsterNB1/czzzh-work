@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "联系",
+  description:
+    "联系蔡振昊：电话 180 9886 5170，邮箱 XingKun.C@outlook.com，也可以在小红书、Instagram 或微信找到我。杭州 · 可远程合作。",
+  path: "/contact",
+});
+
 const SOCIALS = [
   {
     name: "Instagram",

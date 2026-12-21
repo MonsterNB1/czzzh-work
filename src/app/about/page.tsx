@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "关于",
+  description:
+    "蔡振昊，视觉设计 / 动画 / 后期 / AIGC。鲁迅美术学院传媒动画专业 2021 年毕业，目前在杭州，承接动画、视觉设计、后期和 AIGC 相关合作。",
+  path: "/about",
+});
 
 type Job = {
   when: string;

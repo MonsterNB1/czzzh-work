@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { quzhuJournal } from "@/data/quzhuJournal";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "《驱入虚空》期刊 & 漫画",
+  description:
+    "游戏内连载的《高塔》杂志：两期的封面和整页内文，加上七夕与圣诞的三条四格漫画。全部按原稿比例展示，不裁切。",
+  path: "/works/design/quzhu/journal",
+});
 
 /**
  * 《驱入虚空》期刊 & 漫画二级页：整期杂志和四格漫画都摊在这里，一张不裁。

@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import PaperClicks from "@/components/PaperClicks";
 import PaperTurn from "@/components/PaperTurn";
 import CanvasNotice from "@/components/CanvasNotice";
+import { SITE_URL, SITE_NAME, SITE_DESC, SHARE_IMAGE, SHARE_IMAGE_SIZE } from "@/lib/site";
 
 // Latin / geometric sans — Poppins
 const poppins = Poppins({
@@ -22,11 +23,27 @@ const notoSc = Noto_Sans_SC({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "czzzh — 蔡振昊作品集",
+    default: SITE_NAME,
     template: "%s · czzzh",
   },
-  description: "蔡振昊 — 动画 / 设计 / 后期 / AIGC 作品集",
+  description: SITE_DESC,
+  openGraph: {
+    type: "website",
+    siteName: "czzzh",
+    locale: "zh_CN",
+    url: SITE_URL,
+    title: SITE_NAME,
+    description: SITE_DESC,
+    images: [{ url: SHARE_IMAGE, ...SHARE_IMAGE_SIZE, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESC,
+    images: [SHARE_IMAGE],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

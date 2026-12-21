@@ -128,6 +128,9 @@ export default function WorkRoom({ work }: { work: Work }) {
 
   return (
     <div className="grid-bg min-h-screen md:fixed md:inset-0 md:overflow-hidden">
+      {/* the TV room stays bare on purpose, but screen readers and crawlers still get the title */}
+      <h1 className="sr-only">{work.title}</h1>
+      <p className="sr-only">{work.desc}</p>
       {mediaOrigin ? <link rel="preconnect" href={mediaOrigin} crossOrigin="anonymous" /> : null}
       {mediaOrigin ? <link rel="dns-prefetch" href={mediaOrigin} /> : null}
 
