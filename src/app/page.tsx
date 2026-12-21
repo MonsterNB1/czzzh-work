@@ -428,6 +428,10 @@ export default function Home() {
               href="/works"
               className="ink-link note type absolute text-[#2b2b2b] hover:text-marker"
               style={{
+                // .ink-link sets position: relative and beats Tailwind's `absolute`,
+                // which used to push this link into flow and inflate the TV wrapper by
+                // one line — shifting the bottom clip off the page edge
+                position: "absolute",
                 left: "18%",
                 top: "36%",
                 width: "50%",
