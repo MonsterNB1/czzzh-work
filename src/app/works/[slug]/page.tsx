@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import WorkRoom, { type Work } from "@/components/WorkRoom";
 import WorkWall from "@/components/WorkWall";
 import WorkGallery from "@/components/WorkGallery";
@@ -14,7 +15,8 @@ export default async function WorkDetailPage({
 }) {
   const { slug } = await params;
   const found: WorkData | undefined = works[slug];
-  const work: Work = found ?? { title: slug, en: "", cat: "", desc: "", meta: [] };
+  if (!found) notFound();
+  const work: Work = found;
 
   // a series published elsewhere has no clip to put in the TV: hang the covers instead
   if (found?.wall) return <WorkWall work={found} />;

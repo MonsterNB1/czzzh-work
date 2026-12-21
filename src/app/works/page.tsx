@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { aigcOrder, animationOrder, videoOrder, works } from "@/data/works";
 import { designOrder, designs } from "@/data/designs";
@@ -133,6 +133,18 @@ const sections: Section[] = [
     groups: [{ items: aigcItems }],
   },
 ];
+
+// the home page's four disciplines open a tab via ?tab=video etc. Read it in a
+// way hydration can handle: the server always says "", the client fills it in.
+const tabKeys = sections.map((s) => s.key);
+function subscribeToUrl(cb: () => void) {
+  window.addEventListener("popstate", cb);
+  return () => window.removeEventListener("popstate", cb);
+}
+function readTabFromUrl() {
+  const tab = new URLSearchParams(window.location.search).get("tab");
+  return tab && tabKeys.includes(tab) ? tab : "";
+}
 
 /**
  * 打字机字形比手写汉字矮一截，混排时会显得英文缩写小一号。
@@ -463,13 +475,11 @@ const TABS_DROP = 30; // idle cards dip down; the active one is pulled back up
 
 export default function WorksPage() {
   // the home page's four disciplines open the matching tab via ?tab=video etc.
-  // read the query once on mount so the initial tab matches the link that opened it
-  const [active, setActive] = useState(() => {
-    if (typeof window === "undefined") return 0;
-    const tab = new URLSearchParams(window.location.search).get("tab");
-    const idx = sections.findIndex((s) => s.key === tab);
-    return idx >= 0 ? idx : 0;
-  });
+  // useSyncExternalStore keeps SSR on the first tab and swaps after hydration
+  const urlTab = useSyncExternalStore(subscribeToUrl, readTabFromUrl, () => "");
+  const [picked, setPicked] = useState<number | null>(null);
+  const urlIdx = sections.findIndex((s) => s.key === urlTab);
+  const active = picked ?? (urlIdx >= 0 ? urlIdx : 0);
   const current = sections[active];
   const router = useRouter();
 
@@ -490,7 +500,7 @@ export default function WorksPage() {
           {sections.map((s, i) => (
             <button
               key={s.key}
-              onClick={() => setActive(i)}
+              onClick={() => setPicked(i)}
               className={`hand zh px-3 py-2.5 text-[13px] leading-none bg-[#fbf9f1] shadow-[0_6px_14px_-8px_rgba(60,45,25,0.5)] transition-transform ${
                 i === active
                   ? "text-marker -translate-y-1.5 border-b-2 border-marker"
@@ -569,7 +579,7 @@ export default function WorksPage() {
             }}
           >
             <button
-              onClick={() => setActive(i)}
+              onClick={() => setPicked(i)}
               className={`tab-card ${i === active ? "tab-card-active" : ""}`}
               style={{ animationDelay: `${1.0 + i * 0.05}s` }}
             >
