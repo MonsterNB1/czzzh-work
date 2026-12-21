@@ -319,15 +319,15 @@ export const works: Record<string, WorkData> = {
     cat: "AIGC",
     desc: "一个灾后重生的神话世界。洪水退尽，大地上只剩一个湖，活下来的人聚到水边，火把和兽皮就是全部家当。这套图从世界地图起手，一直铺到六个角色、界面和包装。",
     meta: ["世界地图 / 角色设定 / 界面 / 包装", "欢乐机制 · 盒装剧本", "4 男 2 女"],
-    shape: "portrait",
-    cover: `${MEDIA_ROOT}/portfolio/river-gods/poster.webp`,
-    thumb: `${MEDIA_ROOT}/portfolio/river-gods/poster-520.webp`,
+    shape: "landscape",
+    cover: "/assets/works/river-gods-poster.webp",
+    thumb: "/assets/works/river-gods-poster-400.webp",
     gallery: [
       {
-        src: `${MEDIA_ROOT}/portfolio/river-gods/poster.webp`,
-        caption: "竖版海报",
-        w: 334,
-        h: 748,
+        src: "/assets/works/river-gods-poster.webp",
+        caption: "横版海报",
+        w: 1024,
+        h: 576,
       },
       {
         src: `${MEDIA_ROOT}/portfolio/river-gods/map.webp`,
