@@ -72,32 +72,38 @@ function PosterSet({ work }: { work: WorkData }) {
   const [tall, wide, characters, ...rest] = shots;
 
   return (
-    <div className="mt-9 md:mt-12">
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-[334px_minmax(0,1fr)] md:gap-x-8 md:gap-y-7 md:items-start">
+    <div className="mt-9 lg:mt-12">
+      {/* phones / tablets: one column with the two small sheets paired up; wide screens: the poster spread */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[334px_minmax(0,1fr)] lg:gap-x-8 lg:gap-y-7 lg:items-start">
         <Print
           shot={wide}
           index={1}
           tape
           eager
-          className="order-1 md:order-none md:col-start-2 md:row-start-1"
+          className="lg:col-start-2 lg:row-start-1"
         />
         <Print
           shot={tall}
           index={0}
           tape
           eager
-          className="order-2 mx-auto w-full max-w-[300px] md:order-none md:col-start-1 md:row-start-1 md:row-span-2 md:mx-0 md:max-w-none"
+          className="mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:mx-0 lg:max-w-none lg:col-start-1 lg:row-start-1 lg:row-span-2"
         />
         <Print
           shot={characters}
           index={2}
-          className="order-3 md:order-none md:col-start-2 md:row-start-2"
+          className="lg:col-start-2 lg:row-start-2"
         />
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:mt-14 md:grid-cols-2 md:gap-x-10 md:gap-y-10">
+      <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 lg:mt-14 lg:gap-x-10 lg:gap-y-10">
         {rest.map((s, i) => (
-          <Print key={s.src} shot={s} index={i + 3} />
+          <Print
+            key={s.src}
+            shot={s}
+            index={i + 3}
+            className={i % 2 === 1 ? "translate-y-2 lg:translate-y-0" : ""}
+          />
         ))}
       </div>
     </div>
