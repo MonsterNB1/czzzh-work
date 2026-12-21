@@ -161,7 +161,7 @@ export const designs: Record<string, DesignData> = {
     en: "INTO THE VOID · PROMOTIONAL ART",
     group: "游戏项目",
     credit: "全部物料独立设计 / 制作",
-    desc: "版本 KV 定调，海报和公告跟着赛季节奏走，月历、表情包和周边把世界观铺到屏幕外。",
+    desc: "《驱入虚空》全渠道宣发物料与资源位，覆盖 WeGame、Steam、TapTap 等 16 个分发平台。版本 KV、社区公告、上架五图跟赛季走，战令宣传视频和游戏 PV 独立剪，周年庆礼包、铸币大头礼包、聊天表情包一路做到线下展位物料。",
     meta: ["主视觉 / 版本宣发", "海报 / 公告 / 月历", "表情包 / 周边 / 线下"],
     hero: `${MEDIA}/design/quzhu/hd/hero.webp`,
     heroSmall: `${MEDIA}/design/quzhu/hd/hero-1200.webp`,
