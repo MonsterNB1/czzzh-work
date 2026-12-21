@@ -54,6 +54,8 @@ export type WorkData = {
   wall?: WorkWall;
   /** no clip and no wall: a page of stills */
   gallery?: GalleryItem[];
+  /** a special arrangement for the gallery page; default is a plain print wall */
+  galleryLayout?: "poster-set";
   /** a short line under the gallery */
   galleryNote?: string;
   /** explicit narrow-screen cover, for images hosted off-site */
@@ -322,7 +324,14 @@ export const works: Record<string, WorkData> = {
     shape: "landscape",
     cover: "/assets/works/river-gods-poster.webp",
     thumb: "/assets/works/river-gods-poster-400.webp",
+    galleryLayout: "poster-set",
     gallery: [
+      {
+        src: `${MEDIA_ROOT}/portfolio/river-gods/poster.webp`,
+        caption: "竖版海报",
+        w: 334,
+        h: 748,
+      },
       {
         src: "/assets/works/river-gods-poster.webp",
         caption: "横版海报",
@@ -330,16 +339,16 @@ export const works: Record<string, WorkData> = {
         h: 576,
       },
       {
-        src: `${MEDIA_ROOT}/portfolio/river-gods/map.webp`,
-        caption: "世界地图，五处营地落在湖边",
-        w: 311,
-        h: 303,
-      },
-      {
         src: `${MEDIA_ROOT}/portfolio/river-gods/characters.webp`,
         caption: "六位角色：阿咲、阿雅、了了、阿岱、阿咚、阿荼，上排立绘、下排剪影",
         w: 789,
         h: 392,
+      },
+      {
+        src: `${MEDIA_ROOT}/portfolio/river-gods/map.webp`,
+        caption: "世界地图，五处营地落在湖边",
+        w: 311,
+        h: 303,
       },
       {
         src: `${MEDIA_ROOT}/portfolio/river-gods/ui-sheet.webp`,

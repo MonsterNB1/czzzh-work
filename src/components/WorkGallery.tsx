@@ -1,5 +1,108 @@
 import Link from "next/link";
-import type { WorkData } from "@/data/works";
+import type { CSSProperties } from "react";
+import type { GalleryItem, WorkData } from "@/data/works";
+
+const TILTS = [-0.7, 0.5, -0.4, 0.8, -0.6, 0.3, 0.6];
+
+/** one print: paper frame, a small tilt, caption underneath */
+function Print({
+  shot,
+  index,
+  className = "",
+  style,
+  tape = false,
+  eager = false,
+}: {
+  shot: GalleryItem;
+  index: number;
+  className?: string;
+  style?: CSSProperties;
+  tape?: boolean;
+  eager?: boolean;
+}) {
+  const s = shot;
+  return (
+    <figure className={className} style={style}>
+      <a
+        href={s.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block"
+        style={{ maxWidth: `min(100%, ${s.w}px)` }}
+      >
+        <div
+          className="relative bg-[#fdfcf7] p-[6px] shadow-[0_1px_2px_rgba(0,0,0,0.1),0_10px_22px_-14px_rgba(80,65,35,0.55)] transition-transform duration-300 group-hover:-translate-y-0.5"
+          style={{ rotate: `${TILTS[index % TILTS.length]}deg` }}
+        >
+          {tape ? (
+            <span
+              className="tape -top-2.5 left-1/2 -translate-x-1/2 -rotate-2"
+              style={{ width: 46, height: 12 }}
+            />
+          ) : null}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={s.src}
+            alt={s.caption ?? ""}
+            width={s.w}
+            height={s.h}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+            className="block w-full h-auto"
+          />
+        </div>
+      </a>
+      {s.caption ? (
+        <figcaption className="hand mt-2 text-[10px] leading-[1.3] text-[#4a4a44] md:text-[11px]">
+          {s.caption}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+/**
+ * Poster set: the tall poster and the wide poster open the page as a spread —
+ * tall on the left, wide poster + character sheet stacked on the right — and
+ * the small setting sheets sit in pairs underneath.
+ */
+function PosterSet({ work }: { work: WorkData }) {
+  const shots = work.gallery;
+  if (!shots || shots.length < 3) return null;
+  const [tall, wide, characters, ...rest] = shots;
+
+  return (
+    <div className="mt-9 md:mt-12">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[334px_minmax(0,1fr)] md:gap-x-8 md:gap-y-7 md:items-start">
+        <Print
+          shot={wide}
+          index={1}
+          tape
+          eager
+          className="order-1 md:order-none md:col-start-2 md:row-start-1"
+        />
+        <Print
+          shot={tall}
+          index={0}
+          tape
+          eager
+          className="order-2 mx-auto w-full max-w-[300px] md:order-none md:col-start-1 md:row-start-1 md:row-span-2 md:mx-0 md:max-w-none"
+        />
+        <Print
+          shot={characters}
+          index={2}
+          className="order-3 md:order-none md:col-start-2 md:row-start-2"
+        />
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:mt-14 md:grid-cols-2 md:gap-x-10 md:gap-y-10">
+        {rest.map((s, i) => (
+          <Print key={s.src} shot={s} index={i + 3} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /**
  * A series that lives as stills only — covers, maps, character sheets. No player,
@@ -10,7 +113,6 @@ export default function WorkGallery({ work }: { work: WorkData }) {
   const shots = work.gallery;
   if (!shots) return null;
 
-  const tilts = [-0.7, 0.5, -0.4, 0.8, -0.6, 0.3];
   // two stills (a cover and its vertical cut) belong side by side, not in two columns
   const rowMode = shots.length <= 2;
 
@@ -50,51 +152,31 @@ export default function WorkGallery({ work }: { work: WorkData }) {
           </div>
         </div>
 
-        {/* prints, in reading order, column by column; a pair reads better as a row */}
-        <div
-          className={
-            rowMode
-              ? "mt-9 flex flex-wrap items-start gap-4 md:mt-12 md:gap-7"
-              : "mt-9 gap-4 md:mt-12 md:columns-2 md:gap-7"
-          }
-        >
-          {shots.map((s, i) => (
-            <figure
-              key={s.src}
-              className="mb-5 break-inside-avoid md:mb-7"
-              style={rowMode ? { width: s.w, maxWidth: "100%", flex: "0 0 auto" } : undefined}
-            >
-              <a
-                href={s.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-                style={{ maxWidth: `min(100%, ${s.w}px)` }}
-              >
-                <div
-                  className="bg-[#fdfcf7] p-[6px] shadow-[0_1px_2px_rgba(0,0,0,0.1),0_10px_22px_-14px_rgba(80,65,35,0.55)] transition-transform duration-300 group-hover:-translate-y-0.5"
-                  style={{ rotate: `${tilts[i % tilts.length]}deg` }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={s.src}
-                    alt={s.caption ?? work.title}
-                    width={s.w}
-                    height={s.h}
-                    loading={i < 3 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="block w-full h-auto"
-                  />
-                </div>
-              </a>
-              {s.caption ? (
-                <figcaption className="hand mt-2 text-[10px] leading-[1.3] text-[#4a4a44] md:text-[11px]">
-                  {s.caption}
-                </figcaption>
-              ) : null}
-            </figure>
-          ))}
-        </div>
+        {work.galleryLayout === "poster-set" ? (
+          <PosterSet work={work} />
+        ) : (
+          /* prints, in reading order, column by column; a pair reads better as a row */
+          <div
+            className={
+              rowMode
+                ? "mt-9 flex flex-wrap items-start gap-4 md:mt-12 md:gap-7"
+                : "mt-9 gap-4 md:mt-12 md:columns-2 md:gap-7"
+            }
+          >
+            {shots.map((s, i) => (
+              <Print
+                key={s.src}
+                shot={s}
+                index={i}
+                eager={i < 3}
+                className={rowMode ? "" : "mb-5 break-inside-avoid md:mb-7"}
+                style={
+                  rowMode ? { width: s.w, maxWidth: "100%", flex: "0 0 auto" } : undefined
+                }
+              />
+            ))}
+          </div>
+        )}
 
         {work.galleryNote ? (
           <p className="note mt-6 text-[11px] leading-[1.7] text-[#7d7d73] md:text-[12px]">
