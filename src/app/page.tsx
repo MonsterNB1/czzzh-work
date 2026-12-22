@@ -403,7 +403,7 @@ export default function Home() {
         >
           <p
             className="note type leading-relaxed text-[#2b2b2b] text-left"
-            style={{ fontSize: px(0.0143) }}
+            style={{ fontSize: px(0.0164) }}
           >
             I&apos;m a multidisciplinary creative working across animation, design and
             post. I&apos;ve made game promo visuals, exhibition booths and animated
