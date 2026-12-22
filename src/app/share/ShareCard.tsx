@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { R2_MEDIA_BASE } from "@/lib/site";
 import "./share.css";
 
-const CARD_HTML = `<img id="c1" alt="" decoding="async" src="/assets/og/paper-1.png">
-<img id="c2" alt="" decoding="async" src="/assets/og/paper-2.png">
-<img id="c3" alt="" decoding="async" src="/assets/og/paper-3.png">
+const CARD_HTML = `<img id="c1" alt="" decoding="async" src="${R2_MEDIA_BASE}/og/paper-1.png">
+<img id="c2" alt="" decoding="async" src="${R2_MEDIA_BASE}/og/paper-2.png">
+<img id="c3" alt="" decoding="async" src="${R2_MEDIA_BASE}/og/paper-3.png">
 <div class="pn" id="c1txt">
   <div style="left:648px;top:130px;font-size:46px;letter-spacing:0.04em">XXX</div>
   <div style="left:652px;top:184px;font-size:22px;letter-spacing:0.18em">xxx · xxx · xxx</div>
@@ -23,10 +24,10 @@ const CARD_HTML = `<img id="c1" alt="" decoding="async" src="/assets/og/paper-1.
   <div style="left:26px;top:349px;font-size:14px;letter-spacing:0.26em">xxx xxx xx xxx xxx</div>
 </div>
 <div id="pshadow"></div>
-<img id="tw" alt="" decoding="async" src="/assets/og/typewriter-4k.webp">
-<img id="ruler" alt="" decoding="async" src="/assets/og/ruler-4k.png">
-<img id="ptrL" alt="" decoding="async" src="/assets/og/pointer-l-4k.png">
-<img id="ptrR" alt="" decoding="async" src="/assets/og/pointer-r-4k.png">
+<img id="tw" alt="" decoding="async" src="${R2_MEDIA_BASE}/og/typewriter-4k.webp">
+<img id="ruler" alt="" decoding="async" src="${R2_MEDIA_BASE}/og/ruler-4k.png">
+<img id="ptrL" alt="" decoding="async" src="${R2_MEDIA_BASE}/og/pointer-l-4k.png">
+<img id="ptrR" alt="" decoding="async" src="${R2_MEDIA_BASE}/og/pointer-r-4k.png">
 <div id="tshadow"></div>
 <div id="sheet">
 <div id="paper"></div>
