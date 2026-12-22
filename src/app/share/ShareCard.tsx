@@ -22,10 +22,10 @@ const CARD_HTML = `<img id="c1" alt="" decoding="async" src="/assets/og/paper-1.
   <div style="left:26px;top:349px;font-size:14px;letter-spacing:0.26em">xxx xxx xx xxx xxx</div>
 </div>
 <div id="pshadow"></div>
-<img id="tw" alt="" decoding="async" src="/assets/og/typewriter-base.webp">
-<img id="ruler" alt="" decoding="async" src="/assets/og/ruler.png">
-<img id="ptrL" alt="" decoding="async" src="/assets/og/pointer-l.png">
-<img id="ptrR" alt="" decoding="async" src="/assets/og/pointer-r.png">
+<img id="tw" alt="" decoding="async" src="/assets/og/typewriter-hd.webp">
+<img id="ruler" alt="" decoding="async" src="/assets/og/ruler-hd.png">
+<img id="ptrL" alt="" decoding="async" src="/assets/og/pointer-l-hd.png">
+<img id="ptrR" alt="" decoding="async" src="/assets/og/pointer-r-hd.png">
 <div id="tshadow"></div>
 <div id="sheet">
 <div id="paper"></div>
@@ -99,6 +99,9 @@ export default function ShareCard() {
 
   return (
     <div className="share-page">
+      <a href="/" className="share-back" aria-label="返回主页">
+        <span aria-hidden>←</span> 返回主页
+      </a>
       <div className="share-view" ref={viewRef}>
         <div
           className="share-stage"
