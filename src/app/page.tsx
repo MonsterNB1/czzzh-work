@@ -92,8 +92,8 @@ export default function Home() {
           </div>
 
           <p className="note type text-[13px] leading-[1.65] text-[#2b2b2b] mt-7">
-            I&apos;m a multidisciplinary creative working across animation, design and post --
-            strong visuals, thoughtful storytelling.
+            I&apos;m a multidisciplinary creative working across animation, design and post.
+            I&apos;ve made game promo visuals, exhibition booths and animated series, based in Hangzhou.
           </p>
 
           <div className="mt-9 flex items-end gap-5">
@@ -405,8 +405,9 @@ export default function Home() {
             className="note type leading-relaxed text-[#2b2b2b] text-left"
             style={{ fontSize: px(0.0143) }}
           >
-            I&apos;m a multidisciplinary creative working across animation, design
-            and post -- strong visuals, thoughtful storytelling.
+            I&apos;m a multidisciplinary creative working across animation, design and
+            post. I&apos;ve made game promo visuals, exhibition booths and animated
+            series, based in Hangzhou.
           </p>
         </div>
 
