@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import "./share.css";
 
@@ -22,10 +23,10 @@ const CARD_HTML = `<img id="c1" alt="" decoding="async" src="/assets/og/paper-1.
   <div style="left:26px;top:349px;font-size:14px;letter-spacing:0.26em">xxx xxx xx xxx xxx</div>
 </div>
 <div id="pshadow"></div>
-<img id="tw" alt="" decoding="async" src="/assets/og/typewriter-hd.webp">
-<img id="ruler" alt="" decoding="async" src="/assets/og/ruler-hd.png">
-<img id="ptrL" alt="" decoding="async" src="/assets/og/pointer-l-hd.png">
-<img id="ptrR" alt="" decoding="async" src="/assets/og/pointer-r-hd.png">
+<img id="tw" alt="" decoding="async" src="/assets/og/typewriter-4k.webp">
+<img id="ruler" alt="" decoding="async" src="/assets/og/ruler-4k.png">
+<img id="ptrL" alt="" decoding="async" src="/assets/og/pointer-l-4k.png">
+<img id="ptrR" alt="" decoding="async" src="/assets/og/pointer-r-4k.png">
 <div id="tshadow"></div>
 <div id="sheet">
 <div id="paper"></div>
@@ -71,6 +72,7 @@ const CARD_HTML = `<img id="c1" alt="" decoding="async" src="/assets/og/paper-1.
 </div>`;
 
 export default function ShareCard() {
+  const pageRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -79,8 +81,20 @@ export default function ShareCard() {
       const view = viewRef.current;
       const stage = stageRef.current;
       if (!view || !stage) return;
-      const k = view.clientWidth / 1920;
-      stage.style.transform = `scale(${k}) translateY(-36px)`;
+      const w = view.clientWidth;
+      const h = view.clientHeight;
+      // Always fit the whole 1920x1080 stage by width; the spare space shows a continuous
+      // cream grid on .share-page whose spacing/offset is synced to the scaled stage,
+      // so any window ratio is filled seamlessly with no letterbox bars and no cropping.
+      const k = w / 1920;
+      const ty = (h - 1080 * k) / 2;
+      stage.style.transform = `translate(0px, ${ty}px) scale(${k})`;
+      const page = pageRef.current;
+      if (page) {
+        const cell = 30.9444 * k;
+        page.style.backgroundSize = `${cell}px ${cell}px`;
+        page.style.backgroundPosition = `${29 * k}px ${ty + 29 * k}px`;
+      }
     };
     fit();
     window.addEventListener("resize", fit);
@@ -98,10 +112,10 @@ export default function ShareCard() {
   }, []);
 
   return (
-    <div className="share-page">
-      <a href="/" className="share-back" aria-label="返回主页">
+    <div className="share-page" ref={pageRef}>
+      <Link href="/" className="share-back" aria-label="返回主页">
         <span aria-hidden>←</span> 返回主页
-      </a>
+      </Link>
       <div className="share-view" ref={viewRef}>
         <div
           className="share-stage"

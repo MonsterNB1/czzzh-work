@@ -3,10 +3,10 @@
 @font-face{font-family:"SharePT";src:url("/fonts/punk-typewriter.woff2") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"ShareZK";src:url("/fonts/zcool-kuaile.woff2") format("woff2");font-weight:400 900;font-display:swap}
 
-.share-page{position:fixed;inset:0;z-index:9999;background:#0f0e0c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.share-page{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;background-color:#f5f0e4;background-image:linear-gradient(rgba(102,93,74,0.30) 2px, transparent 2px),linear-gradient(90deg, rgba(102,93,74,0.30) 2px, transparent 2px);background-size:30.9444px 30.9444px;background-position:29px 29px}
 .share-back{position:fixed;left:max(16px, env(safe-area-inset-left));top:max(16px, env(safe-area-inset-top));z-index:10000;display:inline-flex;align-items:center;gap:.4em;padding:.5em .95em .48em;border-radius:999px;border:1px solid rgba(245,240,228,.28);background:rgba(15,14,12,.55);color:#f5f0e4;font-family:"ShareZK",sans-serif;font-size:17px;line-height:1;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .18s ease,color .18s ease,border-color .18s ease}
 .share-back:hover,.share-back:focus-visible{background:#f5f0e4;color:#1b1a17;border-color:#f5f0e4;outline:none}
-.share-view{position:relative;width:min(100vw, calc(100vh * 1920 / 1008));aspect-ratio:1920/1008;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.share-view{position:relative;width:100vw;height:100vh;overflow:hidden}
 .share-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background-color:#f5f0e4;
   background-image:linear-gradient(rgba(102,93,74,0.30) 2px, transparent 2px),linear-gradient(90deg, rgba(102,93,74,0.30) 2px, transparent 2px);
   background-size:30.9444px 30.9444px; background-position:29px 29px;}
