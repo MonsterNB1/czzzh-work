@@ -52,7 +52,7 @@ export default function Navbar() {
       <header className="fixed top-0 z-50 w-full">
         <nav className={`mx-auto flex max-w-6xl items-center justify-between px-4 pt-4 md:px-6 md:pt-5${onHome ? " voices" : ""}`}>
           <Link
-            href="/"
+            href={onHome ? "/share" : "/"}
             data-sfx="ink" className="hand text-[27px] font-bold text-ink-blue leading-none md:text-5xl"
           >
             czzzh
