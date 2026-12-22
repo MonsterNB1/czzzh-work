@@ -34,13 +34,15 @@
 .share-stage #c2txt{left:-208.95px;top:487.65px;width:778.5px;height:517.1px;transform:rotate(14.88deg)}
 .share-stage #c3txt{left:106.55px;top:-194.25px;width:779.1px;height:517.1px;transform:rotate(-12.21deg)}
 .share-stage #ruler{position:absolute;left:338px;top:729px;width:1276px;height:52px;z-index:4}
+.share-stage #ptrL{left:508px;top:769px;width:144px;height:60px;z-index:4}
+.share-stage #ptrR{left:1400px;top:769px;width:142px;height:60px;z-index:4}
 .share-stage #sheet{position:absolute;left:0;top:0;width:1920px;height:1080px}
 
-@keyframes share-rslide{0%,100%{transform:translateX(12px)}50%{transform:translateX(-12px)}}
+@keyframes share-pslide{0%,100%{transform:translateX(10px)}50%{transform:translateX(-10px)}}
 @keyframes share-pbob{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-4px)}75%{transform:translateY(4px)}}
-.share-stage #ruler{animation:share-rslide 6s ease-in-out infinite}
+.share-stage #ptrL,.share-stage #ptrR{animation:share-pslide 6s ease-in-out infinite}
 .share-stage #sheet{animation:share-pbob 6s ease-in-out infinite}
 
 @media (prefers-reduced-motion: reduce){
-  .share-stage #ruler,.share-stage #sheet{animation:none}
+  .share-stage #ptrL,.share-stage #ptrR,.share-stage #sheet{animation:none}
 }

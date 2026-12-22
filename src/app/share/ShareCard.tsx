@@ -22,8 +22,10 @@ const CARD_HTML = `<img id="c1" alt="" decoding="async" src="/assets/og/paper-1.
   <div style="left:26px;top:349px;font-size:14px;letter-spacing:0.26em">xxx xxx xx xxx xxx</div>
 </div>
 <div id="pshadow"></div>
-<img id="tw" alt="" decoding="async" src="/assets/og/typewriter.webp">
+<img id="tw" alt="" decoding="async" src="/assets/og/typewriter-base.webp">
 <img id="ruler" alt="" decoding="async" src="/assets/og/ruler.png">
+<img id="ptrL" alt="" decoding="async" src="/assets/og/pointer-l.png">
+<img id="ptrR" alt="" decoding="async" src="/assets/og/pointer-r.png">
 <div id="tshadow"></div>
 <div id="sheet">
 <div id="paper"></div>
