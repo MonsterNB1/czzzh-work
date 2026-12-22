@@ -635,6 +635,24 @@ body {
   .ink-link::after { transition: none; }
 }
 
+/* gallery captions sit straight on the grid paper — a cream halo knocks the
+   grid lines out from behind the small hand type so it reads without shouting */
+.ink-caption {
+  color: #2b2b2b;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 10%,
+    rgba(251, 249, 241, 0.94) 10%,
+    rgba(251, 249, 241, 0.94) 92%,
+    transparent 92%
+  );
+  padding: 1px 6px 2px;
+  margin-left: -6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* 404: a sheet ripped out of the notebook, ragged along the bottom edge */
 .torn-paper {
   clip-path: polygon(

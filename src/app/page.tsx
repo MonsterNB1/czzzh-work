@@ -98,44 +98,58 @@ export default function Home() {
 
           <div className="mt-9 flex items-end gap-5">
             <div className="relative w-[44%] rotate-[-4deg]">
-              <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+              <Link
+                href="/about"
+                aria-label="关于我"
+                data-sfx="ink"
+                className="group relative block cursor-pointer transition-transform duration-[180ms] ease-out hover:-translate-y-[4px]"
+              >
+                <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/scrapbook/polaroid-portrait-a.webp"
+                    alt=""
+                    decoding="async"
+                    className="block h-full w-full object-cover"
+                  />
+                </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/assets/scrapbook/polaroid-portrait-a.webp"
+                  src="/assets/scrapbook/polaroid.webp"
                   alt=""
+                  width={340}
+                  height={412}
                   decoding="async"
-                  className="block h-full w-full object-cover"
+                  className="[filter:drop-shadow(3px_6px_8px_rgba(60,50,30,0.22))] relative z-10 block h-auto w-full transition-[filter] duration-[180ms] ease-out group-hover:[filter:drop-shadow(4px_11px_14px_rgba(60,50,30,0.34))]"
                 />
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/scrapbook/polaroid.webp"
-                alt=""
-                width={340}
-                height={412}
-                decoding="async"
-                className="photo-shadow relative z-10 block h-auto w-full"
-              />
+              </Link>
             </div>
             <div className="relative w-[44%] rotate-[5deg] -mb-1">
-              <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+              <Link
+                href="/about"
+                aria-label="关于我"
+                data-sfx="ink"
+                className="group relative block cursor-pointer transition-transform duration-[180ms] ease-out hover:-translate-y-[4px]"
+              >
+                <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/scrapbook/polaroid-portrait-b.webp"
+                    alt=""
+                    decoding="async"
+                    className="block h-full w-full object-cover"
+                  />
+                </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/assets/scrapbook/polaroid-portrait-b.webp"
+                  src="/assets/scrapbook/polaroid.webp"
                   alt=""
+                  width={340}
+                  height={412}
                   decoding="async"
-                  className="block h-full w-full object-cover"
+                  className="[filter:drop-shadow(3px_6px_8px_rgba(60,50,30,0.22))] relative z-10 block h-auto w-full transition-[filter] duration-[180ms] ease-out group-hover:[filter:drop-shadow(4px_11px_14px_rgba(60,50,30,0.34))]"
                 />
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/scrapbook/polaroid.webp"
-                alt=""
-                width={340}
-                height={412}
-                decoding="async"
-                className="photo-shadow relative z-10 block h-auto w-full"
-              />
+              </Link>
             </div>
           </div>
 
@@ -320,25 +334,32 @@ export default function Home() {
           style={{ left: "11%", bottom: "12%" }}
         >
           <Magnet className="relative" baseRotate={-4} strength={0.2} max={11}>
-            <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+            <Link
+              href="/about"
+              aria-label="关于我"
+              data-sfx="ink"
+              className="group relative block cursor-pointer transition-transform duration-[180ms] ease-out hover:-translate-y-[4px]"
+            >
+              <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/scrapbook/polaroid-portrait-a.webp"
+                  alt=""
+                  decoding="async"
+                  className="block h-full w-full object-cover"
+                />
+              </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/scrapbook/polaroid-portrait-a.webp"
+                src="/assets/scrapbook/polaroid.webp"
                 alt=""
+                width={340}
+                height={412}
+                className="[filter:drop-shadow(3px_6px_8px_rgba(60,50,30,0.22))] relative z-10 h-auto block transition-[filter] duration-[180ms] ease-out group-hover:[filter:drop-shadow(4px_11px_14px_rgba(60,50,30,0.34))]"
                 decoding="async"
-                className="block h-full w-full object-cover"
+                style={{ width: px(0.13) }}
               />
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/scrapbook/polaroid.webp"
-              alt=""
-              width={340}
-              height={412}
-              className="photo-shadow relative z-10 h-auto block"
-              decoding="async"
-              style={{ width: px(0.13) }}
-            />
+            </Link>
           </Magnet>
         </div>
         <div
@@ -346,25 +367,32 @@ export default function Home() {
           style={{ left: "24%", bottom: "12%" }}
         >
           <Magnet className="relative" baseRotate={5} strength={0.2} max={11}>
-            <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+            <Link
+              href="/about"
+              aria-label="关于我"
+              data-sfx="ink"
+              className="group relative block cursor-pointer transition-transform duration-[180ms] ease-out hover:-translate-y-[4px]"
+            >
+              <div className="absolute overflow-hidden" style={POLAROID_INNER}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/scrapbook/polaroid-portrait-b.webp"
+                  alt=""
+                  decoding="async"
+                  className="block h-full w-full object-cover"
+                />
+              </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/scrapbook/polaroid-portrait-b.webp"
+                src="/assets/scrapbook/polaroid.webp"
                 alt=""
+                width={340}
+                height={412}
+                className="[filter:drop-shadow(3px_6px_8px_rgba(60,50,30,0.22))] relative z-10 h-auto block transition-[filter] duration-[180ms] ease-out group-hover:[filter:drop-shadow(4px_11px_14px_rgba(60,50,30,0.34))]"
                 decoding="async"
-                className="block h-full w-full object-cover"
+                style={{ width: px(0.13) }}
               />
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/scrapbook/polaroid.webp"
-              alt=""
-              width={340}
-              height={412}
-              className="photo-shadow relative z-10 h-auto block"
-              decoding="async"
-              style={{ width: px(0.13) }}
-            />
+            </Link>
           </Magnet>
         </div>
 

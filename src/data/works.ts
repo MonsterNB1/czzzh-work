@@ -340,7 +340,7 @@ export const works: Record<string, WorkData> = {
       },
       {
         src: `${MEDIA_ROOT}/portfolio/river-gods/characters.webp`,
-        caption: "六位角色：阿咲、阿雅、了了、阿岱、阿咚、阿荼，上排立绘、下排剪影",
+        caption: "六位角色：阿咲、阿雅、了了、阿岱、阿咚、阿荼",
         w: 789,
         h: 392,
       },
@@ -352,7 +352,7 @@ export const works: Record<string, WorkData> = {
       },
       {
         src: `${MEDIA_ROOT}/portfolio/river-gods/ui-sheet.webp`,
-        caption: "界面状态与解谜流程，一版二十帧",
+        caption: "界面状态与解谜流程",
         w: 311,
         h: 334,
       },

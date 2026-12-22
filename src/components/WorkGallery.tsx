@@ -53,8 +53,8 @@ function Print({
         </div>
       </a>
       {s.caption ? (
-        <figcaption className="hand mt-2 text-[10px] leading-[1.3] text-[#4a4a44] md:text-[11px]">
-          {s.caption}
+        <figcaption className="hand mt-2 text-[11.5px] leading-[1.45] md:text-[12.5px]">
+          <span className="ink-caption">{s.caption}</span>
         </figcaption>
       ) : null}
     </figure>
@@ -185,8 +185,8 @@ export default function WorkGallery({ work }: { work: WorkData }) {
         )}
 
         {work.galleryNote ? (
-          <p className="note mt-6 text-[11px] leading-[1.7] text-[#7d7d73] md:text-[12px]">
-            {work.galleryNote}
+          <p className="note mt-6 text-[11.5px] leading-[1.7] text-[#2b2b2b] md:text-[12.5px]">
+            <span className="ink-caption">{work.galleryNote}</span>
           </p>
         ) : null}
       </main>
