@@ -1,0 +1,46 @@
+/* /share — animated default share card (1920x1080 stage, cropped to 1200x630 ratio) */
+@font-face{font-family:"ShareMH";src:url("/fonts/mengqi-cp.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"SharePT";src:url("/fonts/punk-typewriter.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"ShareZK";src:url("/fonts/zcool-kuaile.woff2") format("woff2");font-weight:400 900;font-display:swap}
+
+.share-page{position:fixed;inset:0;z-index:9999;background:#0f0e0c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.share-view{position:relative;width:min(100vw, calc(100vh * 1920 / 1008));aspect-ratio:1920/1008;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.share-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background-color:#f5f0e4;
+  background-image:linear-gradient(rgba(102,93,74,0.30) 2px, transparent 2px),linear-gradient(90deg, rgba(102,93,74,0.30) 2px, transparent 2px);
+  background-size:30.9444px 30.9444px; background-position:29px 29px;}
+
+.share-stage img{position:absolute;display:block;max-width:none}
+.share-stage #c1{left:970px;top:194px;width:1397px;height:1083px}
+.share-stage #c2{left:-283px;top:395px;width:910px;height:751px}
+.share-stage #c3{left:54px;top:-272px;width:899px;height:724px}
+.share-stage #paper{position:absolute;left:367px;top:162px;width:1207px;height:546px;background:#fcf9f2;z-index:2;box-shadow:16px 24px 40px -12px rgba(70,52,28,0.30), 3px 5px 10px rgba(70,52,28,0.10)}
+.share-stage #tw{left:50px;top:635px;width:1776px;height:1868px;z-index:4}
+.share-stage #pshadow{position:absolute;left:367px;top:630px;width:1207px;height:70px;z-index:3;background:linear-gradient(to bottom, rgba(45,30,15,0) 0%, rgba(45,30,15,0.04) 40%, rgba(45,30,15,0.16) 72%, rgba(45,30,15,0.30) 100%);filter:blur(2.5px);pointer-events:none}
+.share-stage #tshadow{position:absolute;left:367px;top:698px;width:1207px;height:36px;z-index:4;background:linear-gradient(to bottom, rgba(35,28,18,0.26) 0%, rgba(35,28,18,0.10) 40%, rgba(35,28,18,0) 100%);filter:blur(1.5px);pointer-events:none}
+.share-stage #txt{position:absolute;left:430px;top:167px;width:728px;height:528px;z-index:5}
+.share-stage #txt .t{position:absolute;white-space:nowrap;line-height:1}
+.share-stage #k{font-family:"SharePT";font-size:17px;letter-spacing:0.55em;color:#8b8574;left:38px;top:34px}
+.share-stage #b{font-family:"ShareMH";font-weight:700;font-size:200px;letter-spacing:0;color:#2b4bd8;left:36px;top:88px}
+.share-stage #n{font-family:"ShareZK";font-size:90px;letter-spacing:-0.048em;color:#222222;left:38px;top:335px}
+.share-stage #s{font-family:"ShareZK";font-size:42.6px;letter-spacing:-0.025em;color:#777263;left:40px;top:466px}
+.share-stage #url{position:absolute;z-index:5;right:444px;top:203px;font-family:"SharePT";font-size:20px;letter-spacing:0.16em;color:#8b8574;line-height:1}
+
+.share-stage #stamp{position:absolute;left:1322px;top:330px;width:152px;height:184px;z-index:5;transform:rotate(3.5deg);transform-origin:50% 50%;opacity:0.2;filter:drop-shadow(0 4px 4px rgba(70,50,30,0.24))}
+.share-stage #postmark{position:absolute;left:1122px;top:402px;width:540px;height:240px;z-index:6;opacity:0.2}
+
+.share-stage .pn{position:absolute;overflow:hidden;font-family:"SharePT";color:#2b4bd8;opacity:0.10;line-height:1}
+.share-stage .pn div{position:absolute;white-space:nowrap;line-height:1}
+.share-stage #c1txt{left:1051.6px;top:350.2px;width:1207px;height:706.6px;transform:rotate(-16.23deg)}
+.share-stage #c2txt{left:-208.95px;top:487.65px;width:778.5px;height:517.1px;transform:rotate(14.88deg)}
+.share-stage #c3txt{left:106.55px;top:-194.25px;width:779.1px;height:517.1px;transform:rotate(-12.21deg)}
+.share-stage #ruler{position:absolute;left:338px;top:729px;width:1276px;height:52px;z-index:4}
+.share-stage #sheet{position:absolute;left:0;top:0;width:1920px;height:1080px}
+
+@keyframes share-rslide{0%,100%{transform:translateX(12px)}50%{transform:translateX(-12px)}}
+@keyframes share-pbob{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-4px)}75%{transform:translateY(4px)}}
+.share-stage #ruler{animation:share-rslide 6s ease-in-out infinite}
+.share-stage #sheet{animation:share-pbob 6s ease-in-out infinite}
+
+@media (prefers-reduced-motion: reduce){
+  .share-stage #ruler,.share-stage #sheet{animation:none}
+}
