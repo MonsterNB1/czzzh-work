@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import type { DesignData } from "@/data/designs";
 
 const thumbOf = (src: string) => src.replace(/\.webp$/, "-600.webp");
@@ -44,6 +44,15 @@ export default function DesignRoom({ work }: { work: DesignData }) {
   const [board, setBoard] = useState<string | null>(null);
 
   const total = groups.length ? groups.reduce((n, g) => n + g.shots.length, 0) : 0;
+
+  /** 图集目录：滚到对应图版，地址栏跟着换锚点 */
+  const jump = (e: MouseEvent<HTMLAnchorElement>, gi: number) => {
+    e.preventDefault();
+    const el = document.getElementById(`plate-${gi + 1}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#plate-${gi + 1}`);
+  };
 
   const step = (d: number) => {
     if (!focus || !total) return;
@@ -615,6 +624,33 @@ export default function DesignRoom({ work }: { work: DesignData }) {
             </div>
           ) : null}
 
+          {/* ===== 长图目录：6 段，点击跳到那一段 ===== */}
+          {work.gallery && groups.length > 1 ? (
+            <nav aria-label="图版目录" className="mt-7 border-t border-dashed border-[#ded8c6] pt-4">
+              <div className="mb-2.5 flex items-center gap-2">
+                <span className="hand text-[13px] leading-none text-marker md:text-[15px]">目录</span>
+                <span className="hand type text-[10px] text-[#a8a49a]">{groups.length}</span>
+                <span className="h-px flex-1 bg-[#e4dfd0]" />
+              </div>
+              <ol className="grid grid-cols-2 gap-x-5 md:grid-cols-3 md:gap-x-8">
+                {groups.map((g, gi) => (
+                  <li key={`${g.label}-${gi}`}>
+                    <a
+                      href={`#plate-${gi + 1}`}
+                      onClick={(e) => jump(e, gi)}
+                      className="flex items-baseline gap-2 border-b border-dotted border-[#d5cdb8] py-2 text-[#3f3f39] transition-colors hover:text-marker"
+                    >
+                      <span className="hand type text-[10px] leading-none text-marker">
+                        {String(gi + 1).padStart(2, "0")}
+                      </span>
+                      <span className="note text-[11.5px] leading-tight md:text-[12.5px]">{g.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
+
           {/* ===== the plates, one section per kind ===== */}
           {groups.length === 0 ? (
             hero ? (
@@ -630,42 +666,99 @@ export default function DesignRoom({ work }: { work: DesignData }) {
                 <span className="note text-[13px] text-[#8b8779]">这一页还在整理</span>
               </div>
             )
+          ) : work.gallery ? (
+            /* ===== 长图模式：六段原图首尾相接，页面上看就是一张连续长图 ===== */
+            <div className="mt-7">
+              {groups.map((g, gi) => {
+                const s = g.shots[0];
+                return (
+                  <div
+                    key={`${g.label}-${gi}`}
+                    id={`plate-${gi + 1}`}
+                    className="scroll-mt-[84px] md:scroll-mt-[118px]"
+                    style={gi ? { marginTop: "-1px" } : undefined}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setFocus([gi, 0])}
+                      aria-label={`放大查看：${g.label}`}
+                      style={g.ratio ? { aspectRatio: g.ratio } : undefined}
+                      className="block w-full cursor-zoom-in text-left"
+                    >
+                      {/* 直接给原图，640 宽的缩略图撑不满长图 */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={s}
+                        srcSet={`${s.replace(/\.webp$/, "-960.webp")} 960w, ${s} 1920w`}
+                        sizes="(min-width: 1064px) 920px, 94vw"
+                        width={1920}
+                        height={1080}
+                        alt={`${work.title} ${g.label}`}
+                        loading="eager"
+                        decoding="async"
+                        className="block h-full w-full object-cover"
+                      />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           ) : (
             <div className="mt-8 space-y-9">
               {groups.map((g, gi) => (
-                <div key={`${g.label}-${gi}`}>
+                <div key={`${g.label}-${gi}`} id={`plate-${gi + 1}`} className="scroll-mt-[84px] md:scroll-mt-[118px]">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="hand text-[13px] md:text-[15px] text-marker">{g.label}</span>
-                    <span className="hand type text-[10px] text-[#a8a49a]">{g.shots.length}</span>
-                    <span className="flex-1 h-px bg-[#e4dfd0]" />
+                    {g.full ? (
+                      <>
+                        <span className="hand type text-[11px] md:text-[12px] text-marker">{String(gi + 1).padStart(2, "0")}</span>
+                        <span className="hand text-[13px] md:text-[15px] text-marker">{g.label}</span>
+                        <span className="flex-1 h-px bg-[#e4dfd0]" />
+                        <span className="note text-[10px] md:text-[11px] text-[#a8a49a]">点图放大</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="hand text-[13px] md:text-[15px] text-marker">{g.label}</span>
+                        <span className="hand type text-[10px] text-[#a8a49a]">{g.shots.length}</span>
+                        <span className="flex-1 h-px bg-[#e4dfd0]" />
+                      </>
+                    )}
                   </div>
                   <div className={gridClass(g.cols)}>
-                    {g.shots.map((s, si) => (
-                      <button
-                        key={s}
-                        onClick={() => setFocus([gi, si])}
-                        style={g.frame ? { aspectRatio: g.frame } : undefined}
-                        className={`group relative block w-full break-inside-avoid text-left bg-white border border-[#e8e3d4] shadow-[0_10px_26px_-18px_rgba(60,45,25,0.6)] overflow-hidden transition-transform duration-300 hover:-translate-y-0.5 ${
-                          g.lead && si === 0 ? "col-span-full" : ""
-                        } ${g.crop ? "aspect-[5/4]" : ""} ${g.frame ? "p-2 md:p-3" : ""}`}
-                      >
-                        {/* 通栏首图铺满整行，600 缩略图放大就糊，这里直接给原图 */}
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={g.lead && si === 0 ? s : thumbOf(s)}
-                          srcSet={
-                            g.lead && si === 0 ? `${thumbOf(s)} 600w, ${s} 1600w` : undefined
-                          }
-                          sizes={g.lead && si === 0 ? "(min-width: 1064px) 920px, 92vw" : undefined}
-                          alt={`${work.title} ${g.label} ${si + 1}`}
-                          loading="lazy"
-                          decoding="async"
-                          className={`block w-full ${
-                            g.crop ? "h-full object-cover" : g.frame ? "h-full object-contain" : "h-auto"
-                          }`}
-                        />
-                      </button>
-                    ))}
+                    {g.shots.map((s, si) => {
+                      const big = g.full || (g.lead && si === 0);
+                      return (
+                        <button
+                          key={s}
+                          onClick={() => setFocus([gi, si])}
+                          style={g.frame ? { aspectRatio: g.frame } : undefined}
+                          className={`group relative block w-full break-inside-avoid text-left bg-white border border-[#e8e3d4] shadow-[0_10px_26px_-18px_rgba(60,45,25,0.6)] overflow-hidden transition-transform duration-300 hover:-translate-y-0.5 ${
+                            g.lead && si === 0 ? "col-span-full" : ""
+                          } ${g.crop ? "aspect-[5/4]" : ""} ${g.frame ? "p-2 md:p-3" : ""}`}
+                        >
+                          {/* 通栏首图 / 整幅图版：600 缩略图放大就糊，这里直接给原图（或 -960 小图） */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={big ? s : thumbOf(s)}
+                            srcSet={
+                              g.full
+                                ? `${s.replace(/\.webp$/, "-960.webp")} 960w, ${s} 1920w`
+                                : g.lead && si === 0
+                                  ? `${thumbOf(s)} 600w, ${s} 1600w`
+                                  : undefined
+                            }
+                            sizes={big ? "(min-width: 1064px) 920px, 94vw" : undefined}
+                            width={g.full ? 1920 : undefined}
+                            height={g.full ? 1080 : undefined}
+                            alt={`${work.title} ${g.label} ${si + 1}`}
+                            loading="lazy"
+                            decoding="async"
+                            className={`block w-full ${
+                              g.crop ? "h-full object-cover" : g.frame ? "h-full object-contain" : "h-auto"
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                   {/* 目录式「更多」：整条可点，像书末的索引行 */}
                   {g.more ? (
@@ -718,7 +811,7 @@ export default function DesignRoom({ work }: { work: DesignData }) {
           aria-modal="true"
         >
           <div
-            className="relative max-w-[1200px] max-h-full flex flex-col items-center"
+            className={`relative max-h-full flex flex-col items-center ${work.gallery ? "max-w-[1360px]" : "max-w-[1200px]"}`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

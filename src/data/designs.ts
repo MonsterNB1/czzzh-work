@@ -64,6 +64,10 @@ export type DesignPlateGroup = {
   frame?: string;
   /** 第一张走通栏，剩下的再进网格 */
   lead?: boolean;
+  /** 整幅铺开的图版组：单列满宽、直接用原图，点开进灯箱 */
+  full?: boolean;
+  /** 长图模式下这一段的比例（如 "1920 / 994"），用来占位防跳动 */
+  ratio?: string;
   /** a link out to the full set, shown at the end of the group heading */
   more?: { href: string; label: string };
 };
@@ -134,6 +138,8 @@ export type DesignData = {
   meta?: string[];
   /** one section per folder the material came from */
   plates?: DesignPlateGroup[];
+  /** 图集模式：图版前挂一行锚点目录，各段首尾相接铺成一张长图 */
+  gallery?: boolean;
 };
 
 const MEDIA = (
@@ -557,11 +563,20 @@ export const designs: Record<string, DesignData> = {
       },
     ],
   },
-  promo: {
-    slug: "promo",
-    title: "剧本宣发系列",
-    en: "KEY VISUAL",
+  identity: {
+    slug: "identity",
+    title: "个人 IP 搭建",
+    sub: "标志与视觉识别",
+    en: "PERSONAL IP · VISUAL IDENTITY",
+    desc: "这枚标一开始只有两个词：海洋，宇航员。一个在水里，一个在天上。我把两边能想到的零件都画了一遍，星芒、氧气瓶、头盔、星环、肩带，五个，两边共用，往同一条轨道线上拼，收成一枚图形标。配上中文标准字、JOURNEY OF LIFE 和五个颜色，小红书和公众号直接开张。",
+    credit: "蔡振昊 · 2026",
     group: "其他项目",
+    shape: "landscape",
+    cover: "/design/identity/cover.webp",
+    thumb: "/design/identity/cover-900.webp",
+    /** 封面只在列表页和分享卡里用；详情页是 IdentityRoom 的 DOM 长页，不走图版 */
+    heroHidden: true,
+    meta: ["6 段长页", "1X = 13.09pt", "船底红 / 帆布米"],
   },
 };
 
@@ -573,5 +588,5 @@ export const designOrder = [
   "ro3",
   "snk",
   "silvercity",
-  "promo",
+  "identity",
 ] as const;
